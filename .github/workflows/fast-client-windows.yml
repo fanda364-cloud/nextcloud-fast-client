@@ -131,10 +131,19 @@ jobs:
           
           craft --src-dir ${{ github.workspace }} nextcloud-client
           
+      - name: Install NSIS
+        shell: pwsh
+        run: choco install nsis -y
+
       - name: Package installer
         continue-on-error: true
         shell: pwsh
         run: |
+          # the pinned blueprint forgets "import os" in createPackage()
+          Get-ChildItem -Recurse "${{ env.CRAFT_TARGET }}\etc\blueprints\locations" -Filter nextcloud-client.py | ForEach-Object {
+            $c = Get-Content $_.FullName -Raw
+            if ($c -notmatch "(?m)^import os") { Set-Content $_.FullName ("import os`n" + $c) -NoNewline }
+          }
           python "${{ env.CRAFT_MASTER_LOCATION }}\CraftMaster.py" --config "${{ env.CRAFT_MASTER_CONFIG }}" --target ${{ env.CRAFT_TARGET }} -c --src-dir ${{ github.workspace }} --package nextcloud-client
 
       - name: Collect files
@@ -142,7 +151,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
           Get-ChildItem -Recurse "${{ github.workspace }}\${{ env.CRAFT_TARGET }}" -Include nextcloudsync.dll,nextcloud_sync.dll -ErrorAction SilentlyContinue | Copy-Item -Destination out
-          Get-ChildItem -Recurse "${{ github.workspace }}\${{ env.CRAFT_TARGET }}\tmp" -Include *.msi,*.exe -ErrorAction SilentlyContinue | Copy-Item -Destination out
+          Get-ChildItem -Recurse "${{ github.workspace }}\${{ env.CRAFT_TARGET }}\tmp" -Include *.msi,*.exe,*.7z,*.zip -ErrorAction SilentlyContinue | Copy-Item -Destination out
           Get-ChildItem out
 
       - uses: actions/upload-artifact@v4
@@ -151,7 +160,7 @@ jobs:
           path: out
 
       - name: Publish release
-        if: ${{ hashFiles('out/*.msi', 'out/*.exe') != '' }}
+        if: ${{ hashFiles('out/*.msi', 'out/*.exe', 'out/*.7z', 'out/*.zip') != '' }}
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
