@@ -1,0 +1,58 @@
+# hejskymedia: when Nextcloud releases a new stable desktop version,
+# re-apply our patch on it and build a new installer automatically.
+name: Auto-update to new Nextcloud version
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      newref: ${{ steps.update.outputs.newref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - id: update
+        shell: bash
+        run: |
+          set -euo pipefail
+          current=$(cat hejsky/BASE_VERSION)
+          latest=$(git ls-remote --tags --refs https://github.com/nextcloud/desktop.git 'v*' \
+            | sed 's#.*refs/tags/v##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          echo "current=$current latest=$latest"
+          if [ "$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -1)" = "$current" ]; then
+            echo "Up to date."; exit 0
+          fi
+          git clone -q --depth 1 --branch "v$latest" https://github.com/nextcloud/desktop.git /tmp/up
+          cd /tmp/up
+          git apply --3way "$GITHUB_WORKSPACE/hejsky/patches/fast-client.patch"
+          rm -rf .github/workflows && cp -r "$GITHUB_WORKSPACE/.github/workflows" .github/workflows
+          cp -r "$GITHUB_WORKSPACE/hejsky" hejsky
+          echo "$latest" > hejsky/BASE_VERSION
+          # refresh the patch against the new version
+          git add -A
+          git diff --cached "v$latest" -- src > hejsky/patches/fast-client.patch || true
+          rm -rf .git
+          cd "$GITHUB_WORKSPACE"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/up/. .
+          git config user.name "auto-update"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Update to Nextcloud desktop $latest + fast patch"
+          git push origin HEAD:main
+          echo "newref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    if: ${{ needs.check.outputs.newref != '' }}
+    uses: ./.github/workflows/fast-client-windows.yml
+    with:
+      ref: ${{ needs.check.outputs.newref }}

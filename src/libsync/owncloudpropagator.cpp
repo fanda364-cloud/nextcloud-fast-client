@@ -86,7 +86,8 @@ int OwncloudPropagator::maximumActiveTransferJob()
         // disable parallelism when there is a network limit.
         return 1;
     }
-    return qMin(3, qCeil(_syncOptions._parallelNetworkJobs / 2.));
+    // hejskymedia patch: allow up to 6 big transfers at once (stock: 3) for fast LAN servers
+    return qMin(6, _syncOptions._parallelNetworkJobs);
 }
 
 /* The maximum number of active jobs in parallel  */

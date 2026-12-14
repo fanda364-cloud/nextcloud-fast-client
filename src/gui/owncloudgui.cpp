@@ -56,6 +56,10 @@
 #endif
 
 #include <QClipboard>
+#include <QFont>
+#include <QImage>
+#include <QPainter>
+#include <QPixmap>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFileDialog>
@@ -90,6 +94,68 @@ namespace OCC {
 Q_LOGGING_CATEGORY(lcOwnCloudGui, "com.nextcloud.owncloudgui")
 
 const char propertyAccountC[] = "oc_account";
+
+namespace {
+// hejskymedia patch: live transfer speed shown in the Windows tray icon.
+qint64 currentTransferBandwidth()
+{
+    qint64 total = 0;
+    for (const auto folder : FolderMan::instance()->map()) {
+        if (!folder || !folder->isSyncRunning()) {
+            continue;
+        }
+        if (const auto info = folder->syncEngine().progressInfo()) {
+            if (info->status() == ProgressInfo::Propagation) {
+                total += qMax<qint64>(0, info->totalProgress().estimatedBandwidth);
+            }
+        }
+    }
+    return total;
+}
+
+QString speedText(qint64 bytesPerSecond)
+{
+    const double mb = bytesPerSecond / 1000.0 / 1000.0;
+    if (mb >= 1000.0) {
+        return QString::number(mb / 1000.0, 'f', 1) + QStringLiteral(" GB/s");
+    }
+    return QString::number(qRound(mb)) + QStringLiteral(" MB/s");
+}
+
+QIcon speedIcon(qint64 bytesPerSecond)
+{
+    const double mb = bytesPerSecond / 1000.0 / 1000.0;
+    QString label;
+    if (mb >= 1000.0) {
+        label = QString::number(mb / 1000.0, 'f', 1) + QLatin1Char('G');
+    } else {
+        label = QString::number(qRound(mb));
+    }
+
+    QIcon icon;
+    for (const int size : {16, 20, 24, 32, 48, 64}) {
+        QImage image(size, size, QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::transparent);
+        QPainter painter(&image);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setRenderHint(QPainter::TextAntialiasing);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(QColor(0, 130, 201)); // Nextcloud blue
+        painter.drawRoundedRect(QRectF(0, 0, size, size), size * 0.18, size * 0.18);
+
+        QFont font(QStringLiteral("Segoe UI"));
+        font.setBold(true);
+        font.setPixelSize(qMax(6, int(size * (label.size() <= 2 ? 0.62 : 0.46))));
+        font.setStretch(label.size() >= 3 ? QFont::Condensed : QFont::Unstretched);
+        painter.setFont(font);
+        painter.setPen(Qt::white);
+        painter.drawText(QRect(0, 0, size, size), Qt::AlignCenter, label);
+        painter.end();
+        icon.addPixmap(QPixmap::fromImage(image));
+    }
+    return icon;
+}
+}
 
 ownCloudGui::ownCloudGui(Application *parent)
     : QObject(parent)
@@ -135,6 +201,15 @@ ownCloudGui::ownCloudGui(Application *parent)
     FolderMan *folderMan = FolderMan::instance();
     connect(folderMan, &FolderMan::folderSyncStateChange, this, &ownCloudGui::slotSyncStateChange);
     connect(folderMan, &FolderMan::folderSyncStateChange, this, &ownCloudGui::slotComputeOverallSyncStatus);
+
+    // hejskymedia patch: refresh the tray speed once per second while something transfers
+    _speedTimer.setInterval(1000);
+    connect(&_speedTimer, &QTimer::timeout, this, [this] {
+        if (_showingSpeed || currentTransferBandwidth() > 0) {
+            slotComputeOverallSyncStatus();
+        }
+    });
+    _speedTimer.start();
 
 
 #ifdef BUILD_FILE_PROVIDER_MODULE
@@ -489,6 +564,11 @@ void ownCloudGui::slotComputeOverallSyncStatus()
     }
 
     QIcon statusIcon = Theme::instance()->syncStateIcon(iconStatus, true);
+    const auto transferBandwidth = currentTransferBandwidth();
+    _showingSpeed = transferBandwidth > 0;
+    if (_showingSpeed) {
+        statusIcon = speedIcon(transferBandwidth);
+    }
     _tray->setIcon(statusIcon);
 
     // create the tray blob message, check if we have an defined state
@@ -527,7 +607,10 @@ void ownCloudGui::slotComputeOverallSyncStatus()
 #endif
         trayMessage = allStatusStrings.join(QLatin1String("\n"));
 #endif
-        _tray->setToolTip(trayMessage);
+        if (_showingSpeed) {
+            trayMessage = speedText(transferBandwidth) + QLatin1Char('\n') + trayMessage;
+        }
+        _tray->setToolTip(trayMessage.left(127));
     } else {
         _tray->setToolTip(tr("There are no sync folders configured."));
     }

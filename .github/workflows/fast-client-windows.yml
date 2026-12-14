@@ -4,6 +4,14 @@ on:
   workflow_dispatch:
   push:
     branches: [fast-download]
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -18,6 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
+          ref: ${{ inputs.ref || github.ref }}
 
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
@@ -140,3 +149,13 @@ jobs:
         with:
           name: nextcloud-fast-client
           path: out
+
+      - name: Publish release
+        if: ${{ hashFiles('out/*.msi', 'out/*.exe') != '' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $base = (Get-Content hejsky/BASE_VERSION).Trim()
+          $tag = "v$base-fast-${{ github.run_number }}"
+          gh release create $tag (Get-ChildItem out/* | ForEach-Object FullName) --repo ${{ github.repository }} --title "Nextcloud $base (fast)" --notes "Nextcloud desktop $base with fast LAN downloads, 6 parallel transfers and tray speed."

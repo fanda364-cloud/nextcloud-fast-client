@@ -154,6 +154,10 @@ private:
 
     QList<QAction *> _recentItemsActions;
     Application *_app;
+
+    // hejskymedia patch: live transfer speed in the tray icon
+    QTimer _speedTimer;
+    bool _showingSpeed = false;
 };
 
 } // namespace OCC

@@ -1,0 +1,236 @@
+diff --git a/src/gui/owncloudgui.cpp b/src/gui/owncloudgui.cpp
+index 9748c90..cce6a5a 100644
+--- a/src/gui/owncloudgui.cpp
++++ b/src/gui/owncloudgui.cpp
+@@ -56,6 +56,10 @@
+ #endif
+ 
+ #include <QClipboard>
++#include <QFont>
++#include <QImage>
++#include <QPainter>
++#include <QPixmap>
+ #include <QDesktopServices>
+ #include <QDir>
+ #include <QFileDialog>
+@@ -91,6 +95,68 @@ Q_LOGGING_CATEGORY(lcOwnCloudGui, "com.nextcloud.owncloudgui")
+ 
+ const char propertyAccountC[] = "oc_account";
+ 
++namespace {
++// hejskymedia patch: live transfer speed shown in the Windows tray icon.
++qint64 currentTransferBandwidth()
++{
++    qint64 total = 0;
++    for (const auto folder : FolderMan::instance()->map()) {
++        if (!folder || !folder->isSyncRunning()) {
++            continue;
++        }
++        if (const auto info = folder->syncEngine().progressInfo()) {
++            if (info->status() == ProgressInfo::Propagation) {
++                total += qMax<qint64>(0, info->totalProgress().estimatedBandwidth);
++            }
++        }
++    }
++    return total;
++}
++
++QString speedText(qint64 bytesPerSecond)
++{
++    const double mb = bytesPerSecond / 1000.0 / 1000.0;
++    if (mb >= 1000.0) {
++        return QString::number(mb / 1000.0, 'f', 1) + QStringLiteral(" GB/s");
++    }
++    return QString::number(qRound(mb)) + QStringLiteral(" MB/s");
++}
++
++QIcon speedIcon(qint64 bytesPerSecond)
++{
++    const double mb = bytesPerSecond / 1000.0 / 1000.0;
++    QString label;
++    if (mb >= 1000.0) {
++        label = QString::number(mb / 1000.0, 'f', 1) + QLatin1Char('G');
++    } else {
++        label = QString::number(qRound(mb));
++    }
++
++    QIcon icon;
++    for (const int size : {16, 20, 24, 32, 48, 64}) {
++        QImage image(size, size, QImage::Format_ARGB32_Premultiplied);
++        image.fill(Qt::transparent);
++        QPainter painter(&image);
++        painter.setRenderHint(QPainter::Antialiasing);
++        painter.setRenderHint(QPainter::TextAntialiasing);
++        painter.setPen(Qt::NoPen);
++        painter.setBrush(QColor(0, 130, 201)); // Nextcloud blue
++        painter.drawRoundedRect(QRectF(0, 0, size, size), size * 0.18, size * 0.18);
++
++        QFont font(QStringLiteral("Segoe UI"));
++        font.setBold(true);
++        font.setPixelSize(qMax(6, int(size * (label.size() <= 2 ? 0.62 : 0.46))));
++        font.setStretch(label.size() >= 3 ? QFont::Condensed : QFont::Unstretched);
++        painter.setFont(font);
++        painter.setPen(Qt::white);
++        painter.drawText(QRect(0, 0, size, size), Qt::AlignCenter, label);
++        painter.end();
++        icon.addPixmap(QPixmap::fromImage(image));
++    }
++    return icon;
++}
++}
++
+ ownCloudGui::ownCloudGui(Application *parent)
+     : QObject(parent)
+     , _tray(nullptr)
+@@ -136,6 +202,15 @@ ownCloudGui::ownCloudGui(Application *parent)
+     connect(folderMan, &FolderMan::folderSyncStateChange, this, &ownCloudGui::slotSyncStateChange);
+     connect(folderMan, &FolderMan::folderSyncStateChange, this, &ownCloudGui::slotComputeOverallSyncStatus);
+ 
++    // hejskymedia patch: refresh the tray speed once per second while something transfers
++    _speedTimer.setInterval(1000);
++    connect(&_speedTimer, &QTimer::timeout, this, [this] {
++        if (_showingSpeed || currentTransferBandwidth() > 0) {
++            slotComputeOverallSyncStatus();
++        }
++    });
++    _speedTimer.start();
++
+ 
+ #ifdef BUILD_FILE_PROVIDER_MODULE
+     connect(Mac::FileProvider::instance()->service(), &Mac::FileProviderService::syncStateChanged, this, &ownCloudGui::slotComputeOverallSyncStatus);
+@@ -489,6 +564,11 @@ void ownCloudGui::slotComputeOverallSyncStatus()
+     }
+ 
+     QIcon statusIcon = Theme::instance()->syncStateIcon(iconStatus, true);
++    const auto transferBandwidth = currentTransferBandwidth();
++    _showingSpeed = transferBandwidth > 0;
++    if (_showingSpeed) {
++        statusIcon = speedIcon(transferBandwidth);
++    }
+     _tray->setIcon(statusIcon);
+ 
+     // create the tray blob message, check if we have an defined state
+@@ -527,7 +607,10 @@ void ownCloudGui::slotComputeOverallSyncStatus()
+ #endif
+         trayMessage = allStatusStrings.join(QLatin1String("\n"));
+ #endif
+-        _tray->setToolTip(trayMessage);
++        if (_showingSpeed) {
++            trayMessage = speedText(transferBandwidth) + QLatin1Char('\n') + trayMessage;
++        }
++        _tray->setToolTip(trayMessage.left(127));
+     } else {
+         _tray->setToolTip(tr("There are no sync folders configured."));
+     }
+diff --git a/src/gui/owncloudgui.h b/src/gui/owncloudgui.h
+index c011588..929da69 100644
+--- a/src/gui/owncloudgui.h
++++ b/src/gui/owncloudgui.h
+@@ -154,6 +154,10 @@ private:
+ 
+     QList<QAction *> _recentItemsActions;
+     Application *_app;
++
++    // hejskymedia patch: live transfer speed in the tray icon
++    QTimer _speedTimer;
++    bool _showingSpeed = false;
+ };
+ 
+ } // namespace OCC
+diff --git a/src/libsync/owncloudpropagator.cpp b/src/libsync/owncloudpropagator.cpp
+index 7e4e998..54d0b73 100644
+--- a/src/libsync/owncloudpropagator.cpp
++++ b/src/libsync/owncloudpropagator.cpp
+@@ -86,7 +86,8 @@ int OwncloudPropagator::maximumActiveTransferJob()
+         // disable parallelism when there is a network limit.
+         return 1;
+     }
+-    return qMin(3, qCeil(_syncOptions._parallelNetworkJobs / 2.));
++    // hejskymedia patch: allow up to 6 big transfers at once (stock: 3) for fast LAN servers
++    return qMin(6, _syncOptions._parallelNetworkJobs);
+ }
+ 
+ /* The maximum number of active jobs in parallel  */
+diff --git a/src/libsync/propagatedownload.cpp b/src/libsync/propagatedownload.cpp
+index a973a2c..160d6b3 100644
+--- a/src/libsync/propagatedownload.cpp
++++ b/src/libsync/propagatedownload.cpp
+@@ -137,9 +137,20 @@ void GETFileJob::start()
+     AbstractNetworkJob::start();
+ }
+ 
++namespace {
++// hejskymedia patch: the stock client reads the HTTP reply through a 16 KB buffer
++// in 8 KB steps, which caps a single download at ~100 MB/s on fast LANs.
++// When no bandwidth limit is active we use a large buffer and 1 MB reads.
++// With a limit (or for end-to-end encrypted files) the original sizes are kept.
++constexpr qint64 smallReadBufferSize = 16 * 1024;
++constexpr qint64 largeReadBufferSize = 32 * 1024 * 1024;
++constexpr qint64 smallReadChunk = 8 * 1024;
++constexpr qint64 largeReadChunk = 1024 * 1024;
++}
++
+ void GETFileJob::newReplyHook(QNetworkReply *reply)
+ {
+-    reply->setReadBufferSize(16 * 1024); // keep low so we can easier limit the bandwidth
++    reply->setReadBufferSize(useLargeBuffers() ? largeReadBufferSize : smallReadBufferSize); // small only when limiting bandwidth
+ 
+     connect(reply, &QNetworkReply::metaDataChanged, this, &GETFileJob::slotMetaDataChanged);
+     connect(reply, &QIODevice::readyRead, this, &GETFileJob::slotReadyRead);
+@@ -151,7 +162,7 @@ void GETFileJob::slotMetaDataChanged()
+ {
+     // For some reason setting the read buffer in GETFileJob::start doesn't seem to go
+     // through the HTTP layer thread(?)
+-    reply()->setReadBufferSize(16 * 1024);
++    reply()->setReadBufferSize(useLargeBuffers() ? largeReadBufferSize : smallReadBufferSize);
+ 
+     int httpStatus = reply()->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+ 
+@@ -258,9 +269,17 @@ void GETFileJob::setChoked(bool c)
+     QMetaObject::invokeMethod(this, "slotReadyRead", Qt::QueuedConnection);
+ }
+ 
++bool GETFileJob::useLargeBuffers() const
++{
++    return !_bandwidthLimited && !qobject_cast<const GETEncryptedFileJob *>(this);
++}
++
+ void GETFileJob::setBandwidthLimited(bool b)
+ {
+     _bandwidthLimited = b;
++    if (reply() && _saveBodyToFile) {
++        reply()->setReadBufferSize(useLargeBuffers() ? largeReadBufferSize : smallReadBufferSize);
++    }
+     QMetaObject::invokeMethod(this, "slotReadyRead", Qt::QueuedConnection);
+ }
+ 
+@@ -289,7 +308,7 @@ void GETFileJob::slotReadyRead()
+     if (!reply()) {
+         return;
+     }
+-    int bufferSize = qMin(1024 * 8ll, reply()->bytesAvailable());
++    const qint64 bufferSize = qMin(useLargeBuffers() ? largeReadChunk : smallReadChunk, reply()->bytesAvailable());
+     QByteArray buffer(bufferSize, Qt::Uninitialized);
+ 
+     while (reply()->bytesAvailable() > 0 && _saveBodyToFile) {
+@@ -316,7 +335,7 @@ void GETFileJob::slotReadyRead()
+             return;
+         }
+ 
+-        const qint64 writtenBytes = writeToDevice(buffer.left(readBytes));
++        const qint64 writtenBytes = writeToDevice(readBytes == buffer.size() ? buffer : buffer.left(readBytes));
+         if (writtenBytes != readBytes) {
+             _errorString = _device->errorString();
+             _errorStatus = SyncFileItem::NormalError;
+diff --git a/src/libsync/propagatedownload.h b/src/libsync/propagatedownload.h
+index 19ec5c5..4c639e8 100644
+--- a/src/libsync/propagatedownload.h
++++ b/src/libsync/propagatedownload.h
+@@ -92,6 +92,7 @@ public:
+     void setBandwidthLimited(bool b);
+     void giveBandwidthQuota(qint64 q);
+     qint64 currentDownloadPosition();
++    [[nodiscard]] bool useLargeBuffers() const;
+ 
+     [[nodiscard]] QString errorString() const override;
+     void setErrorString(const QString &s) { _errorString = s; }
