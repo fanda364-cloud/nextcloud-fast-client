@@ -154,7 +154,7 @@ jobs:
           Get-ChildItem -Recurse "${{ github.workspace }}\${{ env.CRAFT_TARGET }}\tmp" -Include *.msi,*.exe,*.7z,*.zip -ErrorAction SilentlyContinue | Copy-Item -Destination out
           Get-ChildItem out
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nextcloud-fast-client
           path: out
