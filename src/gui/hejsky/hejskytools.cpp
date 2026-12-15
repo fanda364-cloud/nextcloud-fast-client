@@ -419,7 +419,7 @@ void HejskyTools::showSearch()
                 }
                 const QFileInfo fi(remotePath);
                 const auto size = entry.props.value(QStringLiteral("size"), entry.props.value(QStringLiteral("getcontentlength"))).toLongLong();
-                auto text = (isDir ? QStringLiteral("📁 ") : QStringLiteral("📄 ")) + fi.fileName() + QStringLiteral("    ") + fi.path();
+                QString text = (isDir ? QStringLiteral("📁 ") : QStringLiteral("📄 ")) + fi.fileName() + QStringLiteral("    ") + fi.path();
                 if (!isDir && size > 0) {
                     text += QStringLiteral("    ") + humanSize(size);
                 }
@@ -453,7 +453,7 @@ void HejskyTools::showSearch()
             if (!folderRemote.endsWith(QLatin1Char('/'))) {
                 folderRemote += QLatin1Char('/');
             }
-            const auto withSlash = remotePath + QLatin1Char('/');
+            const QString withSlash = remotePath + QLatin1Char('/');
             if (!withSlash.startsWith(folderRemote) && folderRemote != QLatin1String("/")) {
                 continue;
             }
