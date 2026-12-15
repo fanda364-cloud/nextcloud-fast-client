@@ -10,49 +10,49 @@
 <context>
     <name>AccountWizardWindow</name>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="135"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="136"/>
         <source>Secure connection failed</source>
         <translation>Zabezpečené pripojenie zlyhalo</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="138"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="139"/>
         <source>Connect to %1?</source>
         <translation>Pripojiť sa k %1?</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="148"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="149"/>
         <source>The secure connection failed. You can retry without encryption, or add a client certificate and try again.</source>
         <translation>Zabezpečené pripojenie zlyhalo. Môžete to skúsiť znova bez šifrovania, alebo pridať klientsky certifikát a skúsiť to znova.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="149"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="150"/>
         <source>The secure connection failed. You can add a client certificate and try again.</source>
         <translation>Zabezpečené pripojenie zlyhalo. Môžete pridať klientsky certifikát a skúsiť to znova.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="170"/>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="248"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="171"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="283"/>
         <location filename="../src/gui/wizard/qml/BrowserAuthFooter.qml" line="20"/>
         <source>Cancel</source>
         <translation>Zrušiť</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="180"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="181"/>
         <source>Connect without TLS</source>
         <translation>Pripojiť bez TLS</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="192"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="193"/>
         <source>Use client certificate</source>
         <translation>Použiť klientsky certifikát</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="249"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="284"/>
         <source>Back</source>
         <translation>Späť</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="262"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="297"/>
         <source>Set up later</source>
         <translation>Nastaviť neskôr</translation>
     </message>
@@ -62,17 +62,17 @@
         <translation>Rozšírené</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="285"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="320"/>
         <source>Sign up</source>
         <translation>Zaregistrovať sa</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="297"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="332"/>
         <source>Self-host</source>
         <translation>Vlastná inštalácia</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="312"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="347"/>
         <source>Proxy settings</source>
         <translation>Nastavenia proxy</translation>
     </message>
@@ -87,17 +87,17 @@
         <translation>Otvoriť</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="363"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="398"/>
         <source>Connect</source>
         <translation>Pripojiť</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="365"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="400"/>
         <source>Done</source>
         <translation>Hotovo</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="367"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="402"/>
         <source>Log in</source>
         <translation>Prihlásiť sa</translation>
     </message>
@@ -379,32 +379,32 @@
 <context>
     <name>BasicAuthPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="27"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="21"/>
         <source>Connect public share</source>
         <translation>Pripojiť verejné zdieľanie</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="27"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="21"/>
         <source>Enter credentials</source>
         <translation>Zadajte prihlasovacie údaje</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="37"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="31"/>
         <source>Enter the share password if the link is password protected.</source>
         <translation>Ak je odkaz chránený heslom, zadajte heslo pre zdieľanie.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="38"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="32"/>
         <source>Enter the username and password for this server.</source>
         <translation>Zadajte používateľské meno a heslo pre tento server.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="50"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="44"/>
         <source>Username</source>
         <translation>Používateľské meno</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="60"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="54"/>
         <source>Password</source>
         <translation>Heslo</translation>
     </message>
@@ -412,7 +412,7 @@
 <context>
     <name>BrowserAuthPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/BrowserAuthPage.qml" line="39"/>
+        <location filename="../src/gui/wizard/qml/BrowserAuthPage.qml" line="36"/>
         <source>Switch to your browser</source>
         <translation>Prepnite sa do svojho prehliadača</translation>
     </message>
@@ -1868,40 +1868,40 @@ Táto akcia preruší každú aktuálne prebiehajúcu synchronizáciu.</translat
     </message>
     <message>
         <location filename="../src/gui/advancedsettings.ui" line="437"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="420"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="424"/>
         <source>Create Debug Archive</source>
         <translation>Vytvoriť archív na ladenie</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="274"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="234"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="309"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="238"/>
         <location filename="../src/gui/settingsdialog.cpp" line="188"/>
         <source>Advanced</source>
         <extracomment>Name of the Advanced settings feature.</extracomment>
         <translation>Rozšírené</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="428"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="432"/>
         <source>Zip Archives</source>
         <translation>Archívy ZIP</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="398"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="403"/>
         <source>Failed to Access File</source>
         <translation>Nepodarilo sa získať prístup k súboru</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="399"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="404"/>
         <source>Could not access the selected location. Please try again or choose a different location.</source>
         <translation>Nepodarilo sa získať prístup k vybranému umiestneniu. Skúste to znova alebo vyberte iné umiestnenie.</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="441"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="445"/>
         <source>Debug Archive Created</source>
         <translation>Archív s ladiacimi informáciami bol vytvorený</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="442"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="446"/>
         <source>Redact information deemed sensitive before sharing! Debug archive created at %1</source>
         <translation>Pred zdieľaním odstráňte informácie považované za citlivé! Ladiaci archív bol vytvorený v %1</translation>
     </message>
@@ -2880,6 +2880,12 @@ Môže ísť o problém s vašimi knižnicami OpenSSL.</translation>
 <context>
     <name>OCC::Flow2Auth</name>
     <message>
+        <location filename="../src/gui/creds/flow2auth.cpp" line="216"/>
+        <source>Please sign in as %1 to reconnect this account.</source>
+        <extracomment>%1 is the login name saved for the existing account.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../src/gui/creds/flow2auth.cpp" line="251"/>
         <source>The returned server URL does not start with HTTPS despite the login URL started with HTTPS. Login will not be possible because this might be a security issue. Please contact your administrator.</source>
         <translation>Vrátená URL adresa servera nezačína protokolom HTTPS napriek tomu, že prihlasovacia URL adresa začínala protokolom HTTPS. Prihlásenie nebude možné, pretože to môže predstavovať bezpečnostný problém. Obráťte sa na svojho správcu.</translation>
@@ -3169,6 +3175,17 @@ Prípadne môžete obnoviť všetky odstránené súbory ich stiahnutím zo serv
         <location filename="../src/gui/folderman.cpp" line="519"/>
         <source>An old sync journal &quot;%1&quot; was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>Našiel sa starý denník synchronizácie &quot;%1&quot;, ale nepodarilo sa ho odstrániť. Uistite sa, že ho momentálne nepoužíva žiadna aplikácia.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/folderman.cpp" line="1850"/>
+        <source>Are you sure you want to leave the share %1?</source>
+        <extracomment>%1 is the local path of the incoming share.</extracomment>
+        <translation>Naozaj chcete opustiť zdieľanie %1?</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/folderman.cpp" line="1851"/>
+        <source>Leave share</source>
+        <translation>Opustiť zdieľanie</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1907"/>
@@ -3989,6 +4006,11 @@ Pre pokročilých používateľov: tento problém môže súvisieť s viacerými
         <translation>Globálne nastavenia pre ignorovanie</translation>
     </message>
     <message>
+        <location filename="../src/gui/ignorelisteditor.ui" line="48"/>
+        <source>Global exclusion list for all accounts and synchronized folders</source>
+        <translation>Globálny zoznam vylúčení pre všetky účty a synchronizované priečinky</translation>
+    </message>
+    <message>
         <location filename="../src/gui/ignorelisteditor.ui" line="64"/>
         <source>Sync hidden files</source>
         <translation>Synchronizovať skryté súbory</translation>
@@ -3997,6 +4019,17 @@ Pre pokročilých používateľov: tento problém môže súvisieť s viacerými
         <location filename="../src/gui/ignorelisteditor.ui" line="112"/>
         <source>Files Ignored by Patterns</source>
         <translation>Súbory ignorované podľa vzorov</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="73"/>
+        <source>Folder Ignore Settings</source>
+        <translation>Nastavenia ignorovania pre priečinok</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="79"/>
+        <source>These patterns apply to “%1”. &lt;a href=&quot;%2&quot;&gt;Global exclusion settings&lt;/a&gt; also apply.</source>
+        <extracomment>%1 is the local folder name or drive root. %2 is the internal link to the global exclusion settings.</extracomment>
+        <translation>Tieto vzory sa vzťahujú na „%1“. Platia aj &lt;a href=&quot;%2&quot;&gt;globálne nastavenia vylúčení&lt;/a&gt;.</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="62"/>
@@ -4031,6 +4064,19 @@ Pre pokročilých používateľov: tento problém môže súvisieť s viacerými
         <location filename="../src/gui/ignorelisttablewidget.ui" line="78"/>
         <source>Remove all</source>
         <translation>Odstrániť všetko</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisttablewidget.cpp" line="34"/>
+        <source>Files or folders matching a pattern will not be synchronized.
+
+End a pattern with / to match folders only. For example, Cache/ ignores every folder named Cache at any depth, including its contents.
+
+Items where deletion is allowed will be deleted if they prevent a directory from being removed. This is useful for meta data.</source>
+        <translation>Súbory alebo priečinky, ktoré zodpovedajú vzoru, sa nebudú synchronizovať.
+
+Vzor ukončite znakom /, aby sa vzťahoval iba na priečinky. Napríklad vzor Cache/ ignoruje každý priečinok s názvom Cache v ľubovoľnej hĺbke vrátane jeho obsahu.
+
+Položky, ktorých odstránenie je povolené, sa odstránia, ak bránia odstráneniu priečinka. Je to užitočné pri metadátach.</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisttablewidget.cpp" line="34"/>
@@ -4349,12 +4395,12 @@ Nie je možné okamžite prejsť na nižšiu verziu: zmena zo stabilnej na enter
 <context>
     <name>OCC::LogBrowser</name>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="36"/>
+        <location filename="../src/gui/logbrowser.cpp" line="38"/>
         <source>Log Output</source>
         <translation>Výstup denníka</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="42"/>
+        <location filename="../src/gui/logbrowser.cpp" line="44"/>
         <source>The client can write debug logs to a temporary folder. These logs are very helpful for diagnosing problems.
 Since log files can get large, the client will start a new one for each sync run and compress older ones. It will also delete log files after a couple of hours to avoid consuming too much disk space.
 If enabled, logs will be written to %1</source>
@@ -4363,7 +4409,7 @@ Pretože sa súbory protokolu môžu zväčšiť, klient vytvorí nový pre kaž
 Ak je povolené, protokoly sa zapíšu do %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="56"/>
+        <location filename="../src/gui/logbrowser.cpp" line="58"/>
         <source>Enable logging to temporary folder</source>
         <translation>Povoliť logovanie do dočasného priečinku</translation>
     </message>
@@ -4375,7 +4421,14 @@ Note that using any logging command line options will override this setting.</so
 Upozorňujeme, že použitie ľubovoľných možností príkazového riadka na zaznamenávanie prepíše toto nastavenie.</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="69"/>
+        <location filename="../src/gui/logbrowser.cpp" line="73"/>
+        <source>This setting persists across client restarts.
+A log file or directory specified on the command line overrides this setting.</source>
+        <translation>Toto nastavenie zostane zachované aj po reštartovaní klienta.
+Súbor protokolu alebo priečinok zadaný v príkazovom riadku má pred týmto nastavením prednosť.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/logbrowser.cpp" line="80"/>
         <source>Open folder</source>
         <translation>Otvoriť priečinok</translation>
     </message>
@@ -4383,15 +4436,14 @@ Upozorňujeme, že použitie ľubovoľných možností príkazového riadka na z
 <context>
     <name>OCC::Logger</name>
     <message>
-        <location filename="../src/libsync/logger.cpp" line="382"/>
-        <location filename="../src/libsync/logger.cpp" line="416"/>
+        <location filename="../src/libsync/logger.cpp" line="443"/>
         <source>Error</source>
         <translation>Chyba</translation>
     </message>
     <message>
-        <location filename="../src/libsync/logger.cpp" line="383"/>
-        <location filename="../src/libsync/logger.cpp" line="417"/>
+        <location filename="../src/libsync/logger.cpp" line="440"/>
         <source>&lt;nobr&gt;File &quot;%1&quot;&lt;br/&gt;cannot be opened for writing.&lt;br/&gt;&lt;br/&gt;The log output &lt;b&gt;cannot&lt;/b&gt; be saved!&lt;/nobr&gt;</source>
+        <extracomment>%1 is the path of the log file the client could not open.</extracomment>
         <translation>&lt;nobr&gt;Súbor &quot;%1&quot;&lt;br/&gt;nemožno otvoriť na zápis.&lt;br/&gt;&lt;br/&gt;Výstup protokolu &lt;b&gt;nemožno&lt;/b&gt; uložiť!&lt;/nobr&gt;</translation>
     </message>
 </context>
@@ -4674,6 +4726,11 @@ Upozorňujeme, že použitie ľubovoľných možností príkazového riadka na z
     </message>
     <message>
         <location filename="../src/libsync/vfs/openvfs/vfs_openvfs.cpp" line="311"/>
+        <source>The filesystem for %1 does not support extended attributes.</source>
+        <translation>Súborový systém pre %1 nepodporuje rozšírené atribúty.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/vfs/openvfs/vfs_openvfs.cpp" line="311"/>
         <source>The filesystem for %1 does not support xattributes.</source>
         <translation>Súborový systém pre %1 nepodporuje xattributes.</translation>
     </message>
@@ -4731,102 +4788,102 @@ Upozorňujeme, že použitie ľubovoľných možností príkazového riadka na z
         <translation>Symbolické odkazy nie sú podporované pri synchronizácii.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="412"/>
+        <location filename="../src/libsync/discovery.cpp" line="417"/>
         <source>File is locked by another application.</source>
         <translation>Súbor je uzamknutý inou aplikáciou.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="415"/>
+        <location filename="../src/libsync/discovery.cpp" line="420"/>
         <source>File is listed on the ignore list.</source>
         <translation>Súbor je uvedený v zozname ignorovaných.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="419"/>
+        <location filename="../src/libsync/discovery.cpp" line="424"/>
         <source>File names ending with a period are not supported on this file system.</source>
         <translation>Názvy súborov končiacich bodkou nie sú na tomto súborovom systéme podporované.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="431"/>
+        <location filename="../src/libsync/discovery.cpp" line="436"/>
         <source>Folder names containing the character &quot;%1&quot; are not supported on this file system.</source>
         <comment>%1: the invalid character</comment>
         <translation>Názvy priečinkov obsahujúce znak &quot;%1&quot; nie sú na tomto súborovom systéme podporované.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="432"/>
+        <location filename="../src/libsync/discovery.cpp" line="437"/>
         <source>File names containing the character &quot;%1&quot; are not supported on this file system.</source>
         <comment>%1: the invalid character</comment>
         <translation>Názvy súborov obsahujúce znak &quot;%1&quot; nie sú na tomto súborovom systéme podporované.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="435"/>
+        <location filename="../src/libsync/discovery.cpp" line="440"/>
         <source>Folder name contains at least one invalid character</source>
         <translation>Názov priečinka obsahuje aspoň jeden neplatný znak</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="436"/>
+        <location filename="../src/libsync/discovery.cpp" line="441"/>
         <source>File name contains at least one invalid character</source>
         <translation>Názov súboru obsahuje nepovolený znak</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="439"/>
+        <location filename="../src/libsync/discovery.cpp" line="444"/>
         <source>Folder name is a reserved name on this file system.</source>
         <translation>Názov priečinka je vyhradený názov v tomto súborovom systéme.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="440"/>
+        <location filename="../src/libsync/discovery.cpp" line="445"/>
         <source>File name is a reserved name on this file system.</source>
         <translation>Názov súboru je v tomto súborovom systéme rezervovaný.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="446"/>
+        <location filename="../src/libsync/discovery.cpp" line="451"/>
         <source>Filename contains trailing spaces.</source>
         <translation>Názov súboru obsahuje medzery na konci.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="449"/>
-        <location filename="../src/libsync/discovery.cpp" line="456"/>
-        <location filename="../src/libsync/discovery.cpp" line="463"/>
-        <location filename="../src/libsync/discovery.cpp" line="505"/>
+        <location filename="../src/libsync/discovery.cpp" line="454"/>
+        <location filename="../src/libsync/discovery.cpp" line="461"/>
+        <location filename="../src/libsync/discovery.cpp" line="468"/>
+        <location filename="../src/libsync/discovery.cpp" line="510"/>
         <source>Cannot be renamed or uploaded.</source>
         <translation>Nedá sa premenovať ani nahrať.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="453"/>
+        <location filename="../src/libsync/discovery.cpp" line="458"/>
         <source>Filename contains leading spaces.</source>
         <translation>Názov súboru obsahuje medzery na začiatku.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="460"/>
+        <location filename="../src/libsync/discovery.cpp" line="465"/>
         <source>Filename contains leading and trailing spaces.</source>
         <translation>Názov súboru obsahuje medzery na začiatku a na konci.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="467"/>
+        <location filename="../src/libsync/discovery.cpp" line="472"/>
         <source>Filename is too long.</source>
         <translation>Názov súboru je príliš dlhý.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="471"/>
+        <location filename="../src/libsync/discovery.cpp" line="476"/>
         <source>File/Folder is ignored because it&apos;s hidden.</source>
         <translation>Súbor/priečinok je ignorovaný, pretože je skrytý.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="474"/>
+        <location filename="../src/libsync/discovery.cpp" line="479"/>
         <source>Stat failed.</source>
         <translation>Nepodarilo sa získať informácie o súbore.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="477"/>
+        <location filename="../src/libsync/discovery.cpp" line="482"/>
         <source>Conflict: Server version downloaded, local copy renamed and not uploaded.</source>
         <translation>Konflikt: Verzia zo servera bola stiahnutá, lokálna kópia premenovaná a nebola odoslaná.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="481"/>
+        <location filename="../src/libsync/discovery.cpp" line="486"/>
         <source>Case Clash Conflict: Server file downloaded and renamed to avoid clash.</source>
         <translation>Konflikt názvov: Serverový súbor bol stiahnutý a premenovaný, aby sa predišlo konfliktu.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="485"/>
+        <location filename="../src/libsync/discovery.cpp" line="490"/>
         <source>The filename cannot be encoded on your file system.</source>
         <translation>Názov súboru nemôže byť na tomto súborovom systéme enkódovaný.</translation>
     </message>
@@ -4836,82 +4893,9 @@ Upozorňujeme, že použitie ľubovoľných možností príkazového riadka na z
         <translation>Názov súboru je na serveri na čiernej listine.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="491"/>
-        <source>Reason: the entire filename is forbidden.</source>
-        <translation>Dôvod: celý názov súboru je zakázaný.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="494"/>
-        <source>Reason: the filename has a forbidden base name (filename start).</source>
-        <translation>Dôvod: názov súboru má zakázaný základný názov (začiatok názvu súboru).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="497"/>
-        <source>Reason: the file has a forbidden extension (.%1).</source>
-        <translation>Dôvod: súbor obsahuje zakázanú príponu (.%1).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="500"/>
-        <source>Reason: the filename contains a forbidden character (%1).</source>
-        <translation>Dôvod: meno súboru obsahuje zakázaný znak (%1).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="656"/>
-        <source>File has extension reserved for virtual files.</source>
-        <translation>Prípona súboru je rezervovaná pre virtuálne súbory.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="859"/>
-        <source>Folder is not accessible on the server.</source>
-        <comment>server error</comment>
-        <translation>Priečinok nie je prístupný na serveri.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="860"/>
-        <source>File is not accessible on the server.</source>
-        <comment>server error</comment>
-        <translation>Súbor nie je prístupný na serveri.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1321"/>
-        <source>Cannot sync due to invalid modification time</source>
-        <translation>Chyba pri synchronizácii z dôvodu neplatného času poslednej zmeny</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1337"/>
-        <source>Upload of %1 exceeds %2 of space left in personal files.</source>
-        <translation>Nahrávanie %1 presahuje %2 voľného miesta v osobných súboroch.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1340"/>
-        <source>Upload of %1 exceeds %2 of space left in folder %3.</source>
-        <translation>Nahrávanie %1 presahuje %2 voľného miesta v priečinku %3.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1356"/>
-        <source>Could not upload file, because it is open in &quot;%1&quot;.</source>
-        <translation>Súbor sa nepodarilo nahrať, pretože je otvorený v &quot;%1&quot;.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1392"/>
-        <source>Could not read local file. It will be checked again on a later sync.</source>
-        <translation>Nepodarilo sa načítať lokálny súbor. Pri neskoršej synchronizácii sa znova skontroluje.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1421"/>
-        <source>Error while deleting file record %1 from the database</source>
-        <translation>Chyba pri mazaní záznamu o súbore %1 z databázy</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1730"/>
-        <location filename="../src/libsync/discovery.cpp" line="2253"/>
-        <source>Moved to invalid target, restoring</source>
-        <translation>Presunuté do neplatného cieľa, prebieha obnova</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="2100"/>
-        <source>Cannot modify encrypted item because the selected certificate is not valid.</source>
-        <translation>Nie je možné upraviť šifrovanú položku, pretože vybratý certifikát nie je platný.</translation>
+        <location filename="../src/libsync/discovery.cpp" line="493"/>
+        <source>The filename is not allowed on the server.</source>
+        <translation>Tento názov súboru nie je na serveri povolený.</translation>
     </message>
     <message>
         <location filename="../src/libsync/discovery.cpp" line="2170"/>
@@ -4919,27 +4903,110 @@ Upozorňujeme, že použitie ľubovoľných možností príkazového riadka na z
         <translation>Ignorované z dôvodu čiernej listiny nastavenia „vybrať, čo synchronizovať“</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2204"/>
+        <location filename="../src/libsync/discovery.cpp" line="2167"/>
+        <source>Ignored because it is excluded in &quot;Choose what to sync&quot;</source>
+        <translation>Ignorované, pretože je vylúčené v časti „Vybrať, čo sa má synchronizovať“</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="496"/>
+        <source>Reason: the entire filename is forbidden.</source>
+        <translation>Dôvod: celý názov súboru je zakázaný.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="499"/>
+        <source>Reason: the filename has a forbidden base name (filename start).</source>
+        <translation>Dôvod: názov súboru má zakázaný základný názov (začiatok názvu súboru).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="502"/>
+        <source>Reason: the file has a forbidden extension (.%1).</source>
+        <translation>Dôvod: súbor obsahuje zakázanú príponu (.%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="505"/>
+        <source>Reason: the filename contains a forbidden character (%1).</source>
+        <translation>Dôvod: meno súboru obsahuje zakázaný znak (%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="661"/>
+        <source>File has extension reserved for virtual files.</source>
+        <translation>Prípona súboru je rezervovaná pre virtuálne súbory.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="864"/>
+        <source>Folder is not accessible on the server.</source>
+        <comment>server error</comment>
+        <translation>Priečinok nie je prístupný na serveri.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="865"/>
+        <source>File is not accessible on the server.</source>
+        <comment>server error</comment>
+        <translation>Súbor nie je prístupný na serveri.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1326"/>
+        <source>Cannot sync due to invalid modification time</source>
+        <translation>Chyba pri synchronizácii z dôvodu neplatného času poslednej zmeny</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1342"/>
+        <source>Upload of %1 exceeds %2 of space left in personal files.</source>
+        <translation>Nahrávanie %1 presahuje %2 voľného miesta v osobných súboroch.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1345"/>
+        <source>Upload of %1 exceeds %2 of space left in folder %3.</source>
+        <translation>Nahrávanie %1 presahuje %2 voľného miesta v priečinku %3.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1361"/>
+        <source>Could not upload file, because it is open in &quot;%1&quot;.</source>
+        <translation>Súbor sa nepodarilo nahrať, pretože je otvorený v &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1397"/>
+        <source>Could not read local file. It will be checked again on a later sync.</source>
+        <translation>Nepodarilo sa načítať lokálny súbor. Pri neskoršej synchronizácii sa znova skontroluje.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1426"/>
+        <source>Error while deleting file record %1 from the database</source>
+        <translation>Chyba pri mazaní záznamu o súbore %1 z databázy</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1735"/>
+        <location filename="../src/libsync/discovery.cpp" line="2250"/>
+        <source>Moved to invalid target, restoring</source>
+        <translation>Presunuté do neplatného cieľa, prebieha obnova</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="2101"/>
+        <source>Cannot modify encrypted item because the selected certificate is not valid.</source>
+        <translation>Nie je možné upraviť šifrovanú položku, pretože vybratý certifikát nie je platný.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="2201"/>
         <source>Not allowed because you don&apos;t have permission to add subfolders to that folder</source>
         <translation>Nie je dovolené, lebo nemáte oprávnenie pridávať podpriečinky do tohto priečinka</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2213"/>
+        <location filename="../src/libsync/discovery.cpp" line="2210"/>
         <source>Not allowed because you don&apos;t have permission to add files in that folder</source>
         <translation>Nie je možné, pretože nemáte oprávnenie pridávať súbory do tohto priečinka</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2230"/>
+        <location filename="../src/libsync/discovery.cpp" line="2227"/>
         <source>Not allowed to upload this file because it is read-only on the server, restoring</source>
         <translation>Tento súbor nie je možné nahrať, pretože je na serveri iba na čítanie, obnovuje sa</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2267"/>
+        <location filename="../src/libsync/discovery.cpp" line="2264"/>
         <source>Not allowed to remove, restoring</source>
         <translation>Nie je povolené odstránenie, obnovuje sa</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2440"/>
+        <location filename="../src/libsync/discovery.cpp" line="2437"/>
         <source>Error while reading the database</source>
         <translation>Chyba pri čítaní z databázy</translation>
     </message>
@@ -5510,15 +5577,15 @@ Upozorňujeme, že použitie ľubovoľných možností príkazového riadka na z
         <translation>Všeobecné</translation>
     </message>
     <message>
-        <location filename="../src/gui/settingsdialog.cpp" line="186"/>
-        <source>Advanced</source>
-        <translation>Rozšírené</translation>
-    </message>
-    <message>
         <location filename="../src/gui/settingsdialog.cpp" line="190"/>
         <source>Info</source>
         <extracomment>Name of the Info settings page.</extracomment>
         <translation>Informácie</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/settingsdialog.cpp" line="186"/>
+        <source>Advanced</source>
+        <translation>Rozšírené</translation>
     </message>
     <message>
         <location filename="../src/gui/settingsdialog.cpp" line="383"/>
@@ -6075,6 +6142,11 @@ Server odpovedal chybou: %2</translation>
         <translation>Nie je možné otvoriť alebo vytvoriť miestnu synchronizačnú databázu. Skontrolujte, či máte právo na zápis do synchronizačného priečinku.</translation>
     </message>
     <message>
+        <location filename="../src/libsync/syncengine.cpp" line="622"/>
+        <source>Unable to read the &quot;Choose what to sync&quot; settings from the local database</source>
+        <translation>Nepodarilo sa načítať nastavenia „Vybrať, čo sa má synchronizovať“ z lokálnej databázy</translation>
+    </message>
+    <message>
         <location filename="../src/libsync/syncengine.cpp" line="1493"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
         <translation>Na disku je málo voľného miesta: sťahovania, ktoré by znížili voľné miesto pod %1, boli preskočené.</translation>
@@ -6133,7 +6205,7 @@ Server odpovedal chybou: %2</translation>
 <context>
     <name>OCC::SyncJournalDb</name>
     <message>
-        <location filename="../src/common/syncjournaldb.cpp" line="1078"/>
+        <location filename="../src/common/syncjournaldb.cpp" line="1083"/>
         <source>Failed to connect database.</source>
         <translation>Nepodarilo sa pripojiť k databáze.</translation>
     </message>
@@ -7071,29 +7143,29 @@ Server odpovedal chybou: %2</translation>
         <translation>Nový priečinok</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="148"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="195"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="152"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="199"/>
         <source>Failed to create debug archive</source>
         <translation>Archív informácií pre ladenie sa nepodarilo vytvoriť</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="149"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="196"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="153"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="200"/>
         <source>Could not create debug archive in selected location!</source>
         <translation>Archív informácií pre ladenie sa nepodarilo vytvoriť vo vybranej lokácii!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="192"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="194"/>
         <source>Could not create debug archive in temporary location!</source>
         <translation>Nepodarilo sa vytvoriť archív ladenia v dočasnom umiestnení!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="204"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="206"/>
         <source>Could not remove existing file at destination!</source>
         <translation>Nepodarilo sa odstrániť existujúci súbor na cieľovom mieste!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="216"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="218"/>
         <source>Could not move debug archive to selected location!</source>
         <translation>Nepodarilo sa presunúť archív ladenia na vybrané miesto!</translation>
     </message>
@@ -7400,22 +7472,22 @@ Server odpovedal chybou: %2</translation>
 <context>
     <name>ServerPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="29"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="23"/>
         <source>Log in to %1</source>
         <translation>Prihlásiť sa do %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="38"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="32"/>
         <source>Enter the link to your %1 web interface from the browser or the link to a folder shared with you.</source>
         <translation>Zadajte odkaz na webové rozhranie vášho %1 z prehliadača alebo odkaz na priečinok, ktorý s vami niekto zdieľal.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="181"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="175"/>
         <source>Log in</source>
         <translation>Prihlásiť sa</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="196"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="190"/>
         <source>Server address</source>
         <translation>Adresa servera</translation>
     </message>
@@ -7641,6 +7713,12 @@ Server odpovedal chybou: %2</translation>
         <translation>Nové zdieľanie</translation>
     </message>
     <message>
+        <location filename="../src/gui/sharing/ShareDialog.qml" line="145"/>
+        <source>Link copied to clipboard</source>
+        <extracomment>Short confirmation shown at the bottom of the share dialog after a link was copied.</extracomment>
+        <translation>Odkaz bol skopírovaný do schránky</translation>
+    </message>
+    <message>
         <location filename="../src/gui/sharing/ShareDialog.qml" line="185"/>
         <source>Back to share details</source>
         <translation>Späť na podrobnosti zdieľania</translation>
@@ -7790,47 +7868,47 @@ Server odpovedal chybou: %2</translation>
 <context>
     <name>SyncOptionsPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>Virtual files</source>
         <translation>Virtuálne súbory</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>File Provider</source>
         <translation>Poskytovateľ súborov</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>Virtual files (beta)</source>
         <translation>Virtuálne súbory (beta)</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="92"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="86"/>
         <source>Download files on-demand. This feature is in an early preview. Recommended only for testing.</source>
         <translation>Sťahovanie súborov na požiadanie. Táto funkcia je v predbežnom náhľade. Odporúča sa len na testovanie.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="93"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="87"/>
         <source>Download files on-demand</source>
         <translation>Sťahovať súbory na požiadanie</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="101"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="95"/>
         <source>Synchronize everything</source>
         <translation>Synchronizovať všetko</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="110"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="104"/>
         <source>Choose what to sync</source>
         <translation>Vyberte, čo sa má synchronizovať</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="124"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="118"/>
         <source>Local sync folder</source>
         <translation>Lokálny synchronizačný priečinok</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="156"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="150"/>
         <source>Choose</source>
         <translation>Vybrať</translation>
     </message>

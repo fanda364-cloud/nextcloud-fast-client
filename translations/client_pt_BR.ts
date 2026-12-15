@@ -10,49 +10,49 @@
 <context>
     <name>AccountWizardWindow</name>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="135"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="136"/>
         <source>Secure connection failed</source>
         <translation>Falha na conexão segura</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="138"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="139"/>
         <source>Connect to %1?</source>
         <translation>Conectar-se a %1?</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="148"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="149"/>
         <source>The secure connection failed. You can retry without encryption, or add a client certificate and try again.</source>
         <translation>A conexão segura falhou. Você pode tentar novamente sem criptografia ou adicionar um certificado de cliente e tentar novamente.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="149"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="150"/>
         <source>The secure connection failed. You can add a client certificate and try again.</source>
         <translation>A conexão segura falhou. Você pode adicionar um certificado de cliente e tentar novamente.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="170"/>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="248"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="171"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="283"/>
         <location filename="../src/gui/wizard/qml/BrowserAuthFooter.qml" line="20"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="180"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="181"/>
         <source>Connect without TLS</source>
         <translation>Conectar-se sem TLS</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="192"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="193"/>
         <source>Use client certificate</source>
         <translation>Usar certificado de cliente</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="249"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="284"/>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="262"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="297"/>
         <source>Set up later</source>
         <translation>Configurar mais tarde</translation>
     </message>
@@ -62,17 +62,17 @@
         <translation>Avançado</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="285"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="320"/>
         <source>Sign up</source>
         <translation>Cadastrar</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="297"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="332"/>
         <source>Self-host</source>
         <translation>Hospedagem própria</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="312"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="347"/>
         <source>Proxy settings</source>
         <translation>Configurações de proxy</translation>
     </message>
@@ -87,17 +87,17 @@
         <translation>Abrir</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="363"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="398"/>
         <source>Connect</source>
         <translation>Conectar</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="365"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="400"/>
         <source>Done</source>
         <translation>Concluído</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="367"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="402"/>
         <source>Log in</source>
         <translation>Entrar</translation>
     </message>
@@ -379,32 +379,32 @@
 <context>
     <name>BasicAuthPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="27"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="21"/>
         <source>Connect public share</source>
         <translation>Conectar compartilhamento público</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="27"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="21"/>
         <source>Enter credentials</source>
         <translation>Insira as credenciais</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="37"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="31"/>
         <source>Enter the share password if the link is password protected.</source>
         <translation>Digite a senha de compartilhamento se o link estiver protegido por senha.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="38"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="32"/>
         <source>Enter the username and password for this server.</source>
         <translation>Digite o nome de usuário e a senha para este servidor.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="50"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="44"/>
         <source>Username</source>
         <translation>Nome de usuário</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="60"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="54"/>
         <source>Password</source>
         <translation>Senha</translation>
     </message>
@@ -412,7 +412,7 @@
 <context>
     <name>BrowserAuthPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/BrowserAuthPage.qml" line="39"/>
+        <location filename="../src/gui/wizard/qml/BrowserAuthPage.qml" line="36"/>
         <source>Switch to your browser</source>
         <translation>Mude para o seu navegador</translation>
     </message>
@@ -1868,40 +1868,40 @@ Esta ação irá cancelar qualquer sincronização atualmente em execução.</tr
     </message>
     <message>
         <location filename="../src/gui/advancedsettings.ui" line="437"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="420"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="424"/>
         <source>Create Debug Archive</source>
         <translation>Criar arquivo de depuração</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="274"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="234"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="309"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="238"/>
         <location filename="../src/gui/settingsdialog.cpp" line="188"/>
         <source>Advanced</source>
         <extracomment>Name of the Advanced settings feature.</extracomment>
         <translation>Avançado</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="428"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="432"/>
         <source>Zip Archives</source>
         <translation>Arquivos ZIP</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="398"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="403"/>
         <source>Failed to Access File</source>
         <translation>Falha ao acessar o arquivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="399"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="404"/>
         <source>Could not access the selected location. Please try again or choose a different location.</source>
         <translation>Não foi possível acessar o local selecionado. Tente novamente ou escolha um local diferente.</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="441"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="445"/>
         <source>Debug Archive Created</source>
         <translation>Arquivo de depuração criado</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="442"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="446"/>
         <source>Redact information deemed sensitive before sharing! Debug archive created at %1</source>
         <translation>Oculte as informações consideradas confidenciais antes de compartilhá-las! Arquivo de depuração criado em %1</translation>
     </message>
@@ -2880,6 +2880,12 @@ Isso pode ser um problema com suas bibliotecas OpenSSL.</translation>
 <context>
     <name>OCC::Flow2Auth</name>
     <message>
+        <location filename="../src/gui/creds/flow2auth.cpp" line="216"/>
+        <source>Please sign in as %1 to reconnect this account.</source>
+        <extracomment>%1 is the login name saved for the existing account.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../src/gui/creds/flow2auth.cpp" line="251"/>
         <source>The returned server URL does not start with HTTPS despite the login URL started with HTTPS. Login will not be possible because this might be a security issue. Please contact your administrator.</source>
         <translation>O URL do servidor não começa com HTTPS. No entanto, o URL de login começava com HTTPS. Não será possível fazer login, pois isto pode ser um risco de segurança. Por favor, contate seu administrador.</translation>
@@ -3169,6 +3175,17 @@ Como alternativa, você pode restaurar todos os arquivos excluídos baixando-os 
         <location filename="../src/gui/folderman.cpp" line="519"/>
         <source>An old sync journal &quot;%1&quot; was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>Um antigo log de dados de sincronização &quot;%1&quot; foi encontrado, mas não pôde ser removido. Certifique-se de que nenhum aplicativo o esteja usando no momento. </translation>
+    </message>
+    <message>
+        <location filename="../src/gui/folderman.cpp" line="1850"/>
+        <source>Are you sure you want to leave the share %1?</source>
+        <extracomment>%1 is the local path of the incoming share.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/gui/folderman.cpp" line="1851"/>
+        <source>Leave share</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1907"/>
@@ -3989,6 +4006,11 @@ Para usuários avançados: este problema pode estar relacionado a vários arquiv
         <translation>Configurações globais</translation>
     </message>
     <message>
+        <location filename="../src/gui/ignorelisteditor.ui" line="48"/>
+        <source>Global exclusion list for all accounts and synchronized folders</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../src/gui/ignorelisteditor.ui" line="64"/>
         <source>Sync hidden files</source>
         <translation>Sincronizar arquivos ocultos</translation>
@@ -3997,6 +4019,17 @@ Para usuários avançados: este problema pode estar relacionado a vários arquiv
         <location filename="../src/gui/ignorelisteditor.ui" line="112"/>
         <source>Files Ignored by Patterns</source>
         <translation>Arquivos a ignorar por padrões</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="73"/>
+        <source>Folder Ignore Settings</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="79"/>
+        <source>These patterns apply to “%1”. &lt;a href=&quot;%2&quot;&gt;Global exclusion settings&lt;/a&gt; also apply.</source>
+        <extracomment>%1 is the local folder name or drive root. %2 is the internal link to the global exclusion settings.</extracomment>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="62"/>
@@ -4031,6 +4064,19 @@ Para usuários avançados: este problema pode estar relacionado a vários arquiv
         <location filename="../src/gui/ignorelisttablewidget.ui" line="78"/>
         <source>Remove all</source>
         <translation>Excluir tudo</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisttablewidget.cpp" line="34"/>
+        <source>Files or folders matching a pattern will not be synchronized.
+
+End a pattern with / to match folders only. For example, Cache/ ignores every folder named Cache at any depth, including its contents.
+
+Items where deletion is allowed will be deleted if they prevent a directory from being removed. This is useful for meta data.</source>
+        <translation>Arquivos ou pastas que corresponderem a um padrão não serão sincronizados.
+
+Termine um padrão com / para corresponder apenas a pastas. Por exemplo, Cache/ ignora todas as pastas chamadas Cache em qualquer nível da árvore de pastas, incluindo seu conteúdo.
+
+Itens cuja exclusão é permitida serão excluídos se impedirem que um diretório seja removido. Isso é útil para metadados.</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisttablewidget.cpp" line="34"/>
@@ -4348,12 +4394,12 @@ Não é possível fazer o downgrade imediatamente: mudar da versão estável par
 <context>
     <name>OCC::LogBrowser</name>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="36"/>
+        <location filename="../src/gui/logbrowser.cpp" line="38"/>
         <source>Log Output</source>
         <translation>Saída de Log</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="42"/>
+        <location filename="../src/gui/logbrowser.cpp" line="44"/>
         <source>The client can write debug logs to a temporary folder. These logs are very helpful for diagnosing problems.
 Since log files can get large, the client will start a new one for each sync run and compress older ones. It will also delete log files after a couple of hours to avoid consuming too much disk space.
 If enabled, logs will be written to %1</source>
@@ -4362,7 +4408,7 @@ Como os arquivos de log podem ficar grandes, o cliente iniciará um novo para ca
 Se habilitado, os logs serão gravados em  %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="56"/>
+        <location filename="../src/gui/logbrowser.cpp" line="58"/>
         <source>Enable logging to temporary folder</source>
         <translation>Ativar o registro na pasta temporária</translation>
     </message>
@@ -4374,7 +4420,14 @@ Note that using any logging command line options will override this setting.</so
 Observe que o uso de qualquer opção de logs na linha de comandos substituirá esta configuração.</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="69"/>
+        <location filename="../src/gui/logbrowser.cpp" line="73"/>
+        <source>This setting persists across client restarts.
+A log file or directory specified on the command line overrides this setting.</source>
+        <translation>Essa configuração permanece mesmo após a reinicialização do cliente.
+Um arquivo de log ou diretório especificado na linha de comando substitui essa configuração.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/logbrowser.cpp" line="80"/>
         <source>Open folder</source>
         <translation>Abrir pasta</translation>
     </message>
@@ -4382,15 +4435,14 @@ Observe que o uso de qualquer opção de logs na linha de comandos substituirá 
 <context>
     <name>OCC::Logger</name>
     <message>
-        <location filename="../src/libsync/logger.cpp" line="382"/>
-        <location filename="../src/libsync/logger.cpp" line="416"/>
+        <location filename="../src/libsync/logger.cpp" line="443"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../src/libsync/logger.cpp" line="383"/>
-        <location filename="../src/libsync/logger.cpp" line="417"/>
+        <location filename="../src/libsync/logger.cpp" line="440"/>
         <source>&lt;nobr&gt;File &quot;%1&quot;&lt;br/&gt;cannot be opened for writing.&lt;br/&gt;&lt;br/&gt;The log output &lt;b&gt;cannot&lt;/b&gt; be saved!&lt;/nobr&gt;</source>
+        <extracomment>%1 is the path of the log file the client could not open.</extracomment>
         <translation>&lt;nobr&gt;O arquivo &quot;%1&quot;&lt;br/&gt;não pode ser aberto para escrita .&lt;br/&gt;&lt;br/&gt;A saída do log &lt;b&gt;não pode&lt;/b&gt; ser salva!&lt;/nobr&gt;</translation>
     </message>
 </context>
@@ -4673,6 +4725,11 @@ Observe que o uso de qualquer opção de logs na linha de comandos substituirá 
     </message>
     <message>
         <location filename="../src/libsync/vfs/openvfs/vfs_openvfs.cpp" line="311"/>
+        <source>The filesystem for %1 does not support extended attributes.</source>
+        <translation>O sistema de arquivos para %1 não oferece suporte a atributos estendidos.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/vfs/openvfs/vfs_openvfs.cpp" line="311"/>
         <source>The filesystem for %1 does not support xattributes.</source>
         <translation>O sistema de arquivos de %1 não suporta xattributes.</translation>
     </message>
@@ -4730,102 +4787,102 @@ Observe que o uso de qualquer opção de logs na linha de comandos substituirá 
         <translation>Links simbólicos não são suportados na sincronização. </translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="412"/>
+        <location filename="../src/libsync/discovery.cpp" line="417"/>
         <source>File is locked by another application.</source>
         <translation>O arquivo está trancado por outro aplicativo.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="415"/>
+        <location filename="../src/libsync/discovery.cpp" line="420"/>
         <source>File is listed on the ignore list.</source>
         <translation>O arquivo está listado na lista de ignorados.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="419"/>
+        <location filename="../src/libsync/discovery.cpp" line="424"/>
         <source>File names ending with a period are not supported on this file system.</source>
         <translation>Os nomes de arquivos que terminam com um ponto final não são compatíveis com esse sistema de arquivos.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="431"/>
+        <location filename="../src/libsync/discovery.cpp" line="436"/>
         <source>Folder names containing the character &quot;%1&quot; are not supported on this file system.</source>
         <comment>%1: the invalid character</comment>
         <translation>Os nomes de pastas que contêm o caractere &quot;%1&quot; não são compatíveis com este sistema de arquivos.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="432"/>
+        <location filename="../src/libsync/discovery.cpp" line="437"/>
         <source>File names containing the character &quot;%1&quot; are not supported on this file system.</source>
         <comment>%1: the invalid character</comment>
         <translation>Os nomes de arquivos que contêm o caractere &quot;%1&quot; não são compatíveis com este sistema de arquivos.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="435"/>
+        <location filename="../src/libsync/discovery.cpp" line="440"/>
         <source>Folder name contains at least one invalid character</source>
         <translation>O nome da pasta contém pelo menos um caractere inválido</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="436"/>
+        <location filename="../src/libsync/discovery.cpp" line="441"/>
         <source>File name contains at least one invalid character</source>
         <translation>O nome do arquivo contém pelo menos um caractere inválido </translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="439"/>
+        <location filename="../src/libsync/discovery.cpp" line="444"/>
         <source>Folder name is a reserved name on this file system.</source>
         <translation>O nome da pasta é um nome reservado neste sistema de arquivos.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="440"/>
+        <location filename="../src/libsync/discovery.cpp" line="445"/>
         <source>File name is a reserved name on this file system.</source>
         <translation>O nome do arquivo é um nome reservado neste sistema de arquivos.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="446"/>
+        <location filename="../src/libsync/discovery.cpp" line="451"/>
         <source>Filename contains trailing spaces.</source>
         <translation>O nome do arquivo contém espaços finais. </translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="449"/>
-        <location filename="../src/libsync/discovery.cpp" line="456"/>
-        <location filename="../src/libsync/discovery.cpp" line="463"/>
-        <location filename="../src/libsync/discovery.cpp" line="505"/>
+        <location filename="../src/libsync/discovery.cpp" line="454"/>
+        <location filename="../src/libsync/discovery.cpp" line="461"/>
+        <location filename="../src/libsync/discovery.cpp" line="468"/>
+        <location filename="../src/libsync/discovery.cpp" line="510"/>
         <source>Cannot be renamed or uploaded.</source>
         <translation>Não pode ser renomeado ou carregado.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="453"/>
+        <location filename="../src/libsync/discovery.cpp" line="458"/>
         <source>Filename contains leading spaces.</source>
         <translation>O nome do arquivo contém espaços iniciais.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="460"/>
+        <location filename="../src/libsync/discovery.cpp" line="465"/>
         <source>Filename contains leading and trailing spaces.</source>
         <translation>O nome do arquivo contém espaços iniciais e finais.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="467"/>
+        <location filename="../src/libsync/discovery.cpp" line="472"/>
         <source>Filename is too long.</source>
         <translation>O nome do arquivo é muito longo.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="471"/>
+        <location filename="../src/libsync/discovery.cpp" line="476"/>
         <source>File/Folder is ignored because it&apos;s hidden.</source>
         <translation>Arquivo/Pasta será ignorado porque está oculto. </translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="474"/>
+        <location filename="../src/libsync/discovery.cpp" line="479"/>
         <source>Stat failed.</source>
         <translation>Stat falhou.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="477"/>
+        <location filename="../src/libsync/discovery.cpp" line="482"/>
         <source>Conflict: Server version downloaded, local copy renamed and not uploaded.</source>
         <translation>Conflito: Versão do servidor baixada, cópia local renomeada e não carregada.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="481"/>
+        <location filename="../src/libsync/discovery.cpp" line="486"/>
         <source>Case Clash Conflict: Server file downloaded and renamed to avoid clash.</source>
         <translation>Conflito de Letras Maiúsculas e Minúsculas: Arquivo do servidor baixado e renomeado para evitar conflitos.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="485"/>
+        <location filename="../src/libsync/discovery.cpp" line="490"/>
         <source>The filename cannot be encoded on your file system.</source>
         <translation>O nome do arquivo não pode ser codificado em seu sistema de arquivos.</translation>
     </message>
@@ -4835,82 +4892,9 @@ Observe que o uso de qualquer opção de logs na linha de comandos substituirá 
         <translation>O nome do arquivo está na lista negra do servidor.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="491"/>
-        <source>Reason: the entire filename is forbidden.</source>
-        <translation>Motivo: o nome inteiro do arquivo é proibido.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="494"/>
-        <source>Reason: the filename has a forbidden base name (filename start).</source>
-        <translation>Motivo: o nome do arquivo tem um nome base proibido (início do nome do arquivo).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="497"/>
-        <source>Reason: the file has a forbidden extension (.%1).</source>
-        <translation>Motivo: o arquivo tem uma extensão proibida (.%1).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="500"/>
-        <source>Reason: the filename contains a forbidden character (%1).</source>
-        <translation>Motivo: o nome do arquivo contém um caractere proibido (%1).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="656"/>
-        <source>File has extension reserved for virtual files.</source>
-        <translation>O arquivo tem uma extensão reservada para arquivos virtuais. </translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="859"/>
-        <source>Folder is not accessible on the server.</source>
-        <comment>server error</comment>
-        <translation>A pasta não está acessível no servidor.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="860"/>
-        <source>File is not accessible on the server.</source>
-        <comment>server error</comment>
-        <translation>O arquivo não está acessível no servidor.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1321"/>
-        <source>Cannot sync due to invalid modification time</source>
-        <translation>Não é possível sincronizar devido à hora de modificação inválida</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1337"/>
-        <source>Upload of %1 exceeds %2 of space left in personal files.</source>
-        <translation>O upload de %1 excede %2 de espaço restante nos arquivos pessoais.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1340"/>
-        <source>Upload of %1 exceeds %2 of space left in folder %3.</source>
-        <translation>O upload de %1 excede %2 de espaço restante na pasta %3.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1356"/>
-        <source>Could not upload file, because it is open in &quot;%1&quot;.</source>
-        <translation>Não foi possível fazer upload do arquivo porque ele está aberto em &quot;%1&quot;.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1392"/>
-        <source>Could not read local file. It will be checked again on a later sync.</source>
-        <translation>Não foi possível ler o arquivo local. Ele será verificado novamente em uma sincronização posterior.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1421"/>
-        <source>Error while deleting file record %1 from the database</source>
-        <translation>Erro ao excluir o registro de arquivo %1 do banco de dados</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1730"/>
-        <location filename="../src/libsync/discovery.cpp" line="2253"/>
-        <source>Moved to invalid target, restoring</source>
-        <translation>Movido para destino inválido, restaurando</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="2100"/>
-        <source>Cannot modify encrypted item because the selected certificate is not valid.</source>
-        <translation>Não é possível modificar o item criptografado porque o certificado selecionado não é válido.</translation>
+        <location filename="../src/libsync/discovery.cpp" line="493"/>
+        <source>The filename is not allowed on the server.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/libsync/discovery.cpp" line="2170"/>
@@ -4918,27 +4902,110 @@ Observe que o uso de qualquer opção de logs na linha de comandos substituirá 
         <translation>Ignorado devido à lista negra &quot;escolher o que sincronizar&quot; </translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2204"/>
+        <location filename="../src/libsync/discovery.cpp" line="2167"/>
+        <source>Ignored because it is excluded in &quot;Choose what to sync&quot;</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="496"/>
+        <source>Reason: the entire filename is forbidden.</source>
+        <translation>Motivo: o nome inteiro do arquivo é proibido.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="499"/>
+        <source>Reason: the filename has a forbidden base name (filename start).</source>
+        <translation>Motivo: o nome do arquivo tem um nome base proibido (início do nome do arquivo).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="502"/>
+        <source>Reason: the file has a forbidden extension (.%1).</source>
+        <translation>Motivo: o arquivo tem uma extensão proibida (.%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="505"/>
+        <source>Reason: the filename contains a forbidden character (%1).</source>
+        <translation>Motivo: o nome do arquivo contém um caractere proibido (%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="661"/>
+        <source>File has extension reserved for virtual files.</source>
+        <translation>O arquivo tem uma extensão reservada para arquivos virtuais. </translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="864"/>
+        <source>Folder is not accessible on the server.</source>
+        <comment>server error</comment>
+        <translation>A pasta não está acessível no servidor.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="865"/>
+        <source>File is not accessible on the server.</source>
+        <comment>server error</comment>
+        <translation>O arquivo não está acessível no servidor.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1326"/>
+        <source>Cannot sync due to invalid modification time</source>
+        <translation>Não é possível sincronizar devido à hora de modificação inválida</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1342"/>
+        <source>Upload of %1 exceeds %2 of space left in personal files.</source>
+        <translation>O upload de %1 excede %2 de espaço restante nos arquivos pessoais.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1345"/>
+        <source>Upload of %1 exceeds %2 of space left in folder %3.</source>
+        <translation>O upload de %1 excede %2 de espaço restante na pasta %3.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1361"/>
+        <source>Could not upload file, because it is open in &quot;%1&quot;.</source>
+        <translation>Não foi possível fazer upload do arquivo porque ele está aberto em &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1397"/>
+        <source>Could not read local file. It will be checked again on a later sync.</source>
+        <translation>Não foi possível ler o arquivo local. Ele será verificado novamente em uma sincronização posterior.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1426"/>
+        <source>Error while deleting file record %1 from the database</source>
+        <translation>Erro ao excluir o registro de arquivo %1 do banco de dados</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1735"/>
+        <location filename="../src/libsync/discovery.cpp" line="2250"/>
+        <source>Moved to invalid target, restoring</source>
+        <translation>Movido para destino inválido, restaurando</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="2101"/>
+        <source>Cannot modify encrypted item because the selected certificate is not valid.</source>
+        <translation>Não é possível modificar o item criptografado porque o certificado selecionado não é válido.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="2201"/>
         <source>Not allowed because you don&apos;t have permission to add subfolders to that folder</source>
         <translation>Não permitido porque você não tem permissão para adicionar subpastas a essa pasta</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2213"/>
+        <location filename="../src/libsync/discovery.cpp" line="2210"/>
         <source>Not allowed because you don&apos;t have permission to add files in that folder</source>
         <translation>Não permitido porque você não tem permissão para adicionar arquivos nessa pasta </translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2230"/>
+        <location filename="../src/libsync/discovery.cpp" line="2227"/>
         <source>Not allowed to upload this file because it is read-only on the server, restoring</source>
         <translation>Não é permitido fazer upload deste arquivo porque ele é somente leitura no servidor, restaurando</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2267"/>
+        <location filename="../src/libsync/discovery.cpp" line="2264"/>
         <source>Not allowed to remove, restoring</source>
         <translation>Não tem permissão para remover, restaurando</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2440"/>
+        <location filename="../src/libsync/discovery.cpp" line="2437"/>
         <source>Error while reading the database</source>
         <translation>Erro ao ler o banco de dados </translation>
     </message>
@@ -5509,15 +5576,15 @@ Observe que o uso de qualquer opção de logs na linha de comandos substituirá 
         <translation>Geral</translation>
     </message>
     <message>
-        <location filename="../src/gui/settingsdialog.cpp" line="186"/>
-        <source>Advanced</source>
-        <translation>Avançado</translation>
-    </message>
-    <message>
         <location filename="../src/gui/settingsdialog.cpp" line="190"/>
         <source>Info</source>
         <extracomment>Name of the Info settings page.</extracomment>
         <translation>Informação</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/settingsdialog.cpp" line="186"/>
+        <source>Advanced</source>
+        <translation>Avançado</translation>
     </message>
     <message>
         <location filename="../src/gui/settingsdialog.cpp" line="383"/>
@@ -6074,6 +6141,11 @@ Servidor respondeu com erro: %2</translation>
         <translation>Não é possível abrir ou criar o banco de dados de sincronização local. Certifique-se de ter acesso de gravação na pasta de sincronização.</translation>
     </message>
     <message>
+        <location filename="../src/libsync/syncengine.cpp" line="622"/>
+        <source>Unable to read the &quot;Choose what to sync&quot; settings from the local database</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../src/libsync/syncengine.cpp" line="1493"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
         <translation>O espaço em disco é pequeno: Os downloads que reduziriam o espaço livre abaixo de %1 foram ignorados.</translation>
@@ -6132,7 +6204,7 @@ Servidor respondeu com erro: %2</translation>
 <context>
     <name>OCC::SyncJournalDb</name>
     <message>
-        <location filename="../src/common/syncjournaldb.cpp" line="1078"/>
+        <location filename="../src/common/syncjournaldb.cpp" line="1083"/>
         <source>Failed to connect database.</source>
         <translation>Falha ao conectar ao banco de dados.</translation>
     </message>
@@ -7070,29 +7142,29 @@ Servidor respondeu com erro: %2</translation>
         <translation>Nova pasta </translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="148"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="195"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="152"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="199"/>
         <source>Failed to create debug archive</source>
         <translation>Falha ao criar arquivo de depuração</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="149"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="196"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="153"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="200"/>
         <source>Could not create debug archive in selected location!</source>
         <translation>Não foi possível criar o arquivo de depuração no local selecionado!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="192"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="194"/>
         <source>Could not create debug archive in temporary location!</source>
         <translation>Não foi possível criar o arquivo de depuração no local temporário!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="204"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="206"/>
         <source>Could not remove existing file at destination!</source>
         <translation>Não foi possível remover o arquivo existente no destino!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="216"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="218"/>
         <source>Could not move debug archive to selected location!</source>
         <translation>Não foi possível mover o arquivo de depuração para o local selecionado!</translation>
     </message>
@@ -7399,22 +7471,22 @@ Servidor respondeu com erro: %2</translation>
 <context>
     <name>ServerPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="29"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="23"/>
         <source>Log in to %1</source>
         <translation>Entrar em %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="38"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="32"/>
         <source>Enter the link to your %1 web interface from the browser or the link to a folder shared with you.</source>
         <translation>Insira o link para o sua interface web %1 a partir do navegador ou do link para uma pasta compartilhada com você.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="181"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="175"/>
         <source>Log in</source>
         <translation>Entrar</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="196"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="190"/>
         <source>Server address</source>
         <translation>Endereço do servidor</translation>
     </message>
@@ -7640,6 +7712,12 @@ Servidor respondeu com erro: %2</translation>
         <translation>Novo compartilhamento</translation>
     </message>
     <message>
+        <location filename="../src/gui/sharing/ShareDialog.qml" line="145"/>
+        <source>Link copied to clipboard</source>
+        <extracomment>Short confirmation shown at the bottom of the share dialog after a link was copied.</extracomment>
+        <translation>Link copiado para a área de transferência</translation>
+    </message>
+    <message>
         <location filename="../src/gui/sharing/ShareDialog.qml" line="185"/>
         <source>Back to share details</source>
         <translation>Voltar aos detalhes do compartilhamento</translation>
@@ -7789,47 +7867,47 @@ Servidor respondeu com erro: %2</translation>
 <context>
     <name>SyncOptionsPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>Virtual files</source>
         <translation>Arquivos virtuais</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>File Provider</source>
         <translation>Provedor de arquivos</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>Virtual files (beta)</source>
         <translation>Arquivos virtuais (beta)</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="92"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="86"/>
         <source>Download files on-demand. This feature is in an early preview. Recommended only for testing.</source>
         <translation>Baixe arquivos sob demanda. Esse recurso está em uma versão preliminar. Recomendado apenas para testes.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="93"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="87"/>
         <source>Download files on-demand</source>
         <translation>Baixar arquivos sob demanda</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="101"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="95"/>
         <source>Synchronize everything</source>
         <translation>Sincronizar tudo</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="110"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="104"/>
         <source>Choose what to sync</source>
         <translation>Escolher o que sincronizar</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="124"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="118"/>
         <source>Local sync folder</source>
         <translation>Pasta de sincronização local</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="156"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="150"/>
         <source>Choose</source>
         <translation>Escolher</translation>
     </message>

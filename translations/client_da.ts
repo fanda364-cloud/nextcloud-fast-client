@@ -10,49 +10,49 @@
 <context>
     <name>AccountWizardWindow</name>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="135"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="136"/>
         <source>Secure connection failed</source>
         <translation>Sikker forbindelse mislykkedes</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="138"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="139"/>
         <source>Connect to %1?</source>
         <translation>Opret forbindelse til %1?</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="148"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="149"/>
         <source>The secure connection failed. You can retry without encryption, or add a client certificate and try again.</source>
         <translation>Den sikre forbindelse mislykkedes. Du kan prøve igen uden kryptering, eller tilføje et klientcertifikat og prøve igen.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="149"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="150"/>
         <source>The secure connection failed. You can add a client certificate and try again.</source>
         <translation>Den sikre forbindelse mislykkedes. Du kan tilføje et klientcertifikat og prøve igen.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="170"/>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="248"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="171"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="283"/>
         <location filename="../src/gui/wizard/qml/BrowserAuthFooter.qml" line="20"/>
         <source>Cancel</source>
         <translation>Annuller</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="180"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="181"/>
         <source>Connect without TLS</source>
         <translation>Forbind uden TLS</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="192"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="193"/>
         <source>Use client certificate</source>
         <translation>Brug klientcertifikat</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="249"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="284"/>
         <source>Back</source>
         <translation>Tilbage</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="262"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="297"/>
         <source>Set up later</source>
         <translation>Konfigurer senere</translation>
     </message>
@@ -62,17 +62,17 @@
         <translation>Avanceret</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="285"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="320"/>
         <source>Sign up</source>
         <translation>Tilmeld dig</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="297"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="332"/>
         <source>Self-host</source>
         <translation>Host selv</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="312"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="347"/>
         <source>Proxy settings</source>
         <translation>Proxyindstillinger</translation>
     </message>
@@ -87,17 +87,17 @@
         <translation>Åbn</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="363"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="398"/>
         <source>Connect</source>
         <translation>Forbind</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="365"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="400"/>
         <source>Done</source>
         <translation>Færdig</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="367"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="402"/>
         <source>Log in</source>
         <translation>Log ind</translation>
     </message>
@@ -379,32 +379,32 @@
 <context>
     <name>BasicAuthPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="27"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="21"/>
         <source>Connect public share</source>
         <translation>Opret forbindelse til offentlig deling</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="27"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="21"/>
         <source>Enter credentials</source>
         <translation>Angiv loginoplysninger</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="37"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="31"/>
         <source>Enter the share password if the link is password protected.</source>
         <translation>Angiv adgangskoden til delingen, hvis linket er beskyttet med adgangskode.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="38"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="32"/>
         <source>Enter the username and password for this server.</source>
         <translation>Indtast brugernavn og adgangskode for denne server.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="50"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="44"/>
         <source>Username</source>
         <translation>Brugernavn</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="60"/>
+        <location filename="../src/gui/wizard/qml/BasicAuthPage.qml" line="54"/>
         <source>Password</source>
         <translation>Adgangskode</translation>
     </message>
@@ -412,7 +412,7 @@
 <context>
     <name>BrowserAuthPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/BrowserAuthPage.qml" line="39"/>
+        <location filename="../src/gui/wizard/qml/BrowserAuthPage.qml" line="36"/>
         <source>Switch to your browser</source>
         <translation>Skift til din browser</translation>
     </message>
@@ -1868,40 +1868,40 @@ Denne handling afbryder alle igangværende synkroniseringer.</translation>
     </message>
     <message>
         <location filename="../src/gui/advancedsettings.ui" line="437"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="420"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="424"/>
         <source>Create Debug Archive</source>
         <translation>Opret fejlsøgningsarkiv</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="274"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="234"/>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="309"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="238"/>
         <location filename="../src/gui/settingsdialog.cpp" line="188"/>
         <source>Advanced</source>
         <extracomment>Name of the Advanced settings feature.</extracomment>
         <translation>Avanceret</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="428"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="432"/>
         <source>Zip Archives</source>
         <translation>Zip-arkiver</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="398"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="403"/>
         <source>Failed to Access File</source>
         <translation>Kunne ikke få adgang til filen</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="399"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="404"/>
         <source>Could not access the selected location. Please try again or choose a different location.</source>
         <translation>Kunne ikke få adgang til den valgte placering. Prøv igen, eller vælg en anden placering.</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="441"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="445"/>
         <source>Debug Archive Created</source>
         <translation>Fejlsøgningsarkiv oprettet</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="442"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="446"/>
         <source>Redact information deemed sensitive before sharing! Debug archive created at %1</source>
         <translation>Fjern følsomme oplysninger, før du deler arkivet! Fejlsøgningsarkivet er oprettet i %1</translation>
     </message>
@@ -2880,6 +2880,12 @@ Det kan skyldes et problem med dine OpenSSL-biblioteker.</translation>
 <context>
     <name>OCC::Flow2Auth</name>
     <message>
+        <location filename="../src/gui/creds/flow2auth.cpp" line="216"/>
+        <source>Please sign in as %1 to reconnect this account.</source>
+        <extracomment>%1 is the login name saved for the existing account.</extracomment>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../src/gui/creds/flow2auth.cpp" line="251"/>
         <source>The returned server URL does not start with HTTPS despite the login URL started with HTTPS. Login will not be possible because this might be a security issue. Please contact your administrator.</source>
         <translation>Den returnerede server-URL starter ikke med HTTPS, selvom login-URL&apos;en startede med HTTPS. Login er ikke muligt, fordi det kan være et sikkerhedsproblem. Kontakt din administrator.</translation>
@@ -3169,6 +3175,17 @@ Du kan også gendanne alle slettede filer ved at hente dem fra serveren.</transl
         <location filename="../src/gui/folderman.cpp" line="519"/>
         <source>An old sync journal &quot;%1&quot; was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>En gammel synkroniseringsjournal &quot;%1&quot; blev fundet, men kunne ikke fjernes. Sørg for, at intet program bruger den i øjeblikket.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/folderman.cpp" line="1850"/>
+        <source>Are you sure you want to leave the share %1?</source>
+        <extracomment>%1 is the local path of the incoming share.</extracomment>
+        <translation>Er du sikker på, at du vil forlade delingen %1?</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/folderman.cpp" line="1851"/>
+        <source>Leave share</source>
+        <translation>Forlad deling</translation>
     </message>
     <message>
         <location filename="../src/gui/folderman.cpp" line="1907"/>
@@ -3707,7 +3724,7 @@ For avancerede brugere: Problemet kan skyldes, at der findes flere synkroniserin
     <message>
         <location filename="../src/gui/generalsettings.cpp" line="53"/>
         <source>Show notification when quota usage exceeds 80%.</source>
-        <translation>Vis en notifikation, når kvoteforbruget overstiger 80 %.</translation>
+        <translation>Vis en notifikation, når kvoteforbruget overstiger 80%.</translation>
     </message>
     <message>
         <location filename="../src/gui/generalsettings.cpp" line="58"/>
@@ -3989,6 +4006,11 @@ For avancerede brugere: Problemet kan skyldes, at der findes flere synkroniserin
         <translation>Globale indstillinger for ignorering</translation>
     </message>
     <message>
+        <location filename="../src/gui/ignorelisteditor.ui" line="48"/>
+        <source>Global exclusion list for all accounts and synchronized folders</source>
+        <translation>Global udelukkelsesliste for alle konti og synkroniserede mapper</translation>
+    </message>
+    <message>
         <location filename="../src/gui/ignorelisteditor.ui" line="64"/>
         <source>Sync hidden files</source>
         <translation>Synkroniser skjulte filer</translation>
@@ -3997,6 +4019,17 @@ For avancerede brugere: Problemet kan skyldes, at der findes flere synkroniserin
         <location filename="../src/gui/ignorelisteditor.ui" line="112"/>
         <source>Files Ignored by Patterns</source>
         <translation>Filer ignoreret efter mønster</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="73"/>
+        <source>Folder Ignore Settings</source>
+        <translation>Indstillinger for ignorering i mappen</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="79"/>
+        <source>These patterns apply to “%1”. &lt;a href=&quot;%2&quot;&gt;Global exclusion settings&lt;/a&gt; also apply.</source>
+        <extracomment>%1 is the local folder name or drive root. %2 is the internal link to the global exclusion settings.</extracomment>
+        <translation>Disse mønstre gælder for “%1”. &lt;a href=&quot;%2&quot;&gt;Globale indstillinger for udelukkelse&lt;/a&gt; gælder også.</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisteditor.cpp" line="62"/>
@@ -4031,6 +4064,19 @@ For avancerede brugere: Problemet kan skyldes, at der findes flere synkroniserin
         <location filename="../src/gui/ignorelisttablewidget.ui" line="78"/>
         <source>Remove all</source>
         <translation>Fjern alle</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/ignorelisttablewidget.cpp" line="34"/>
+        <source>Files or folders matching a pattern will not be synchronized.
+
+End a pattern with / to match folders only. For example, Cache/ ignores every folder named Cache at any depth, including its contents.
+
+Items where deletion is allowed will be deleted if they prevent a directory from being removed. This is useful for meta data.</source>
+        <translation>Filer eller mapper, der matcher et mønster, bliver ikke synkroniseret.
+
+Afslut et mønster med / for kun at matche mapper. For eksempel ignorerer Cache/ alle mapper med navnet Cache på alle niveauer, inklusive deres indhold.
+
+Elementer, hvor sletning er tilladt, bliver slettet, hvis de forhindrer, at en mappe fjernes. Det er nyttigt til metadata.</translation>
     </message>
     <message>
         <location filename="../src/gui/ignorelisttablewidget.cpp" line="34"/>
@@ -4349,12 +4395,12 @@ Du kan ikke straks gå tilbage til en ældre version: Skifter du fra stabil til 
 <context>
     <name>OCC::LogBrowser</name>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="36"/>
+        <location filename="../src/gui/logbrowser.cpp" line="38"/>
         <source>Log Output</source>
         <translation>Logoutput</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="42"/>
+        <location filename="../src/gui/logbrowser.cpp" line="44"/>
         <source>The client can write debug logs to a temporary folder. These logs are very helpful for diagnosing problems.
 Since log files can get large, the client will start a new one for each sync run and compress older ones. It will also delete log files after a couple of hours to avoid consuming too much disk space.
 If enabled, logs will be written to %1</source>
@@ -4363,7 +4409,7 @@ Da logfiler kan blive store, starter klienten en ny for hver synkronisering og k
 Hvis funktionen er aktiveret, skrives logfiler til %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="56"/>
+        <location filename="../src/gui/logbrowser.cpp" line="58"/>
         <source>Enable logging to temporary folder</source>
         <translation>Aktivér logning til midlertidig mappe</translation>
     </message>
@@ -4375,7 +4421,14 @@ Note that using any logging command line options will override this setting.</so
 Bemærk, at logningsindstillinger på kommandolinjen tilsidesætter denne indstilling.</translation>
     </message>
     <message>
-        <location filename="../src/gui/logbrowser.cpp" line="69"/>
+        <location filename="../src/gui/logbrowser.cpp" line="73"/>
+        <source>This setting persists across client restarts.
+A log file or directory specified on the command line overrides this setting.</source>
+        <translation>Denne indstilling bevares, når klienten genstartes.
+En logfil eller mappe, der er angivet på kommandolinjen, tilsidesætter denne indstilling.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/logbrowser.cpp" line="80"/>
         <source>Open folder</source>
         <translation>Åbn mappe</translation>
     </message>
@@ -4383,15 +4436,14 @@ Bemærk, at logningsindstillinger på kommandolinjen tilsidesætter denne indsti
 <context>
     <name>OCC::Logger</name>
     <message>
-        <location filename="../src/libsync/logger.cpp" line="382"/>
-        <location filename="../src/libsync/logger.cpp" line="416"/>
+        <location filename="../src/libsync/logger.cpp" line="443"/>
         <source>Error</source>
         <translation>Fejl</translation>
     </message>
     <message>
-        <location filename="../src/libsync/logger.cpp" line="383"/>
-        <location filename="../src/libsync/logger.cpp" line="417"/>
+        <location filename="../src/libsync/logger.cpp" line="440"/>
         <source>&lt;nobr&gt;File &quot;%1&quot;&lt;br/&gt;cannot be opened for writing.&lt;br/&gt;&lt;br/&gt;The log output &lt;b&gt;cannot&lt;/b&gt; be saved!&lt;/nobr&gt;</source>
+        <extracomment>%1 is the path of the log file the client could not open.</extracomment>
         <translation>&lt;nobr&gt;Filen &quot;%1&quot;&lt;br/&gt;kan ikke åbnes for skrivning.&lt;br/&gt;&lt;br/&gt;Logoutputtet &lt;b&gt;kan ikke&lt;/b&gt; gemmes!&lt;/nobr&gt;</translation>
     </message>
 </context>
@@ -4674,6 +4726,11 @@ Bemærk, at logningsindstillinger på kommandolinjen tilsidesætter denne indsti
     </message>
     <message>
         <location filename="../src/libsync/vfs/openvfs/vfs_openvfs.cpp" line="311"/>
+        <source>The filesystem for %1 does not support extended attributes.</source>
+        <translation>Filsystemet for %1 understøtter ikke udvidede attributter.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/vfs/openvfs/vfs_openvfs.cpp" line="311"/>
         <source>The filesystem for %1 does not support xattributes.</source>
         <translation>Filsystemet for %1 understøtter ikke udvidede attributter (xattr).</translation>
     </message>
@@ -4731,102 +4788,102 @@ Bemærk, at logningsindstillinger på kommandolinjen tilsidesætter denne indsti
         <translation>Symbolske links understøttes ikke i synkronisering.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="412"/>
+        <location filename="../src/libsync/discovery.cpp" line="417"/>
         <source>File is locked by another application.</source>
         <translation>Filen er låst af et andet program.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="415"/>
+        <location filename="../src/libsync/discovery.cpp" line="420"/>
         <source>File is listed on the ignore list.</source>
         <translation>Filen er listet på ignoreringslisten.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="419"/>
+        <location filename="../src/libsync/discovery.cpp" line="424"/>
         <source>File names ending with a period are not supported on this file system.</source>
         <translation>Filnavne, der slutter med et punktum, understøttes ikke på dette filsystem.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="431"/>
+        <location filename="../src/libsync/discovery.cpp" line="436"/>
         <source>Folder names containing the character &quot;%1&quot; are not supported on this file system.</source>
         <comment>%1: the invalid character</comment>
         <translation>Mappenavne, der indeholder tegnet &quot;%1&quot;, understøttes ikke på dette filsystem.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="432"/>
+        <location filename="../src/libsync/discovery.cpp" line="437"/>
         <source>File names containing the character &quot;%1&quot; are not supported on this file system.</source>
         <comment>%1: the invalid character</comment>
         <translation>Filnavne, der indeholder tegnet &quot;%1&quot;, understøttes ikke på dette filsystem.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="435"/>
+        <location filename="../src/libsync/discovery.cpp" line="440"/>
         <source>Folder name contains at least one invalid character</source>
         <translation>Mappenavnet indeholder mindst ét ugyldigt tegn</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="436"/>
+        <location filename="../src/libsync/discovery.cpp" line="441"/>
         <source>File name contains at least one invalid character</source>
         <translation>Filnavnet indeholder mindst ét ugyldigt tegn</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="439"/>
+        <location filename="../src/libsync/discovery.cpp" line="444"/>
         <source>Folder name is a reserved name on this file system.</source>
         <translation>Mappenavnet er et reserveret navn på dette filsystem.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="440"/>
+        <location filename="../src/libsync/discovery.cpp" line="445"/>
         <source>File name is a reserved name on this file system.</source>
         <translation>Filnavnet er et reserveret navn på dette filsystem.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="446"/>
+        <location filename="../src/libsync/discovery.cpp" line="451"/>
         <source>Filename contains trailing spaces.</source>
         <translation>Filnavnet indeholder efterstillede mellemrum.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="449"/>
-        <location filename="../src/libsync/discovery.cpp" line="456"/>
-        <location filename="../src/libsync/discovery.cpp" line="463"/>
-        <location filename="../src/libsync/discovery.cpp" line="505"/>
+        <location filename="../src/libsync/discovery.cpp" line="454"/>
+        <location filename="../src/libsync/discovery.cpp" line="461"/>
+        <location filename="../src/libsync/discovery.cpp" line="468"/>
+        <location filename="../src/libsync/discovery.cpp" line="510"/>
         <source>Cannot be renamed or uploaded.</source>
         <translation>Kan ikke omdøbes eller overføres.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="453"/>
+        <location filename="../src/libsync/discovery.cpp" line="458"/>
         <source>Filename contains leading spaces.</source>
         <translation>Filnavnet indeholder foranstillede mellemrum.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="460"/>
+        <location filename="../src/libsync/discovery.cpp" line="465"/>
         <source>Filename contains leading and trailing spaces.</source>
         <translation>Filnavnet indeholder foranstillede og efterstillede mellemrum.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="467"/>
+        <location filename="../src/libsync/discovery.cpp" line="472"/>
         <source>Filename is too long.</source>
         <translation>Filnavnet er for langt.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="471"/>
+        <location filename="../src/libsync/discovery.cpp" line="476"/>
         <source>File/Folder is ignored because it&apos;s hidden.</source>
         <translation>Fil/mappe ignoreres, fordi den er skjult.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="474"/>
+        <location filename="../src/libsync/discovery.cpp" line="479"/>
         <source>Stat failed.</source>
         <translation>Stat mislykkedes.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="477"/>
+        <location filename="../src/libsync/discovery.cpp" line="482"/>
         <source>Conflict: Server version downloaded, local copy renamed and not uploaded.</source>
         <translation>Konflikt: Serverversionen er hentet, den lokale kopi er omdøbt og ikke overført.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="481"/>
+        <location filename="../src/libsync/discovery.cpp" line="486"/>
         <source>Case Clash Conflict: Server file downloaded and renamed to avoid clash.</source>
         <translation>Konflikt mellem store og små bogstaver: Serverfilen er hentet og omdøbt for at undgå konflikten.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="485"/>
+        <location filename="../src/libsync/discovery.cpp" line="490"/>
         <source>The filename cannot be encoded on your file system.</source>
         <translation>Filnavnet kan ikke kodes på dit filsystem.</translation>
     </message>
@@ -4836,82 +4893,9 @@ Bemærk, at logningsindstillinger på kommandolinjen tilsidesætter denne indsti
         <translation>Filnavnet er sortlistet på serveren.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="491"/>
-        <source>Reason: the entire filename is forbidden.</source>
-        <translation>Årsag: Hele filnavnet er forbudt.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="494"/>
-        <source>Reason: the filename has a forbidden base name (filename start).</source>
-        <translation>Årsag: Filnavnet har et forbudt basisnavn (filnavnets begyndelse).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="497"/>
-        <source>Reason: the file has a forbidden extension (.%1).</source>
-        <translation>Årsag: Filen har en forbudt filendelse (.%1).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="500"/>
-        <source>Reason: the filename contains a forbidden character (%1).</source>
-        <translation>Årsag: Filnavnet indeholder et forbudt tegn (%1).</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="656"/>
-        <source>File has extension reserved for virtual files.</source>
-        <translation>Filen har en endelse der er forbeholdt virtuelle filer.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="859"/>
-        <source>Folder is not accessible on the server.</source>
-        <comment>server error</comment>
-        <translation>Mappen er ikke tilgængelig på serveren.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="860"/>
-        <source>File is not accessible on the server.</source>
-        <comment>server error</comment>
-        <translation>Filen er ikke tilgængelig på serveren.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1321"/>
-        <source>Cannot sync due to invalid modification time</source>
-        <translation>Kan ikke synkronisere på grund af ugyldigt ændringstidspunkt</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1337"/>
-        <source>Upload of %1 exceeds %2 of space left in personal files.</source>
-        <translation>Overførsel af %1 overstiger de %2, der er tilbage i personlige filer.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1340"/>
-        <source>Upload of %1 exceeds %2 of space left in folder %3.</source>
-        <translation>Overførsel af %1 overstiger de %2, der er tilbage i mappen %3.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1356"/>
-        <source>Could not upload file, because it is open in &quot;%1&quot;.</source>
-        <translation>Kunne ikke overføre filen, fordi den er åben i &quot;%1&quot;.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1392"/>
-        <source>Could not read local file. It will be checked again on a later sync.</source>
-        <translation>Den lokale fil kunne ikke læses. Den bliver tjekket igen ved en senere synkronisering.</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1421"/>
-        <source>Error while deleting file record %1 from the database</source>
-        <translation>Fejl under sletning af filposten %1 fra databasen</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="1730"/>
-        <location filename="../src/libsync/discovery.cpp" line="2253"/>
-        <source>Moved to invalid target, restoring</source>
-        <translation>Flyttet til ugyldigt mål, gendanner</translation>
-    </message>
-    <message>
-        <location filename="../src/libsync/discovery.cpp" line="2100"/>
-        <source>Cannot modify encrypted item because the selected certificate is not valid.</source>
-        <translation>Kan ikke ændre krypteret element, fordi det valgte certifikat ikke er gyldigt.</translation>
+        <location filename="../src/libsync/discovery.cpp" line="493"/>
+        <source>The filename is not allowed on the server.</source>
+        <translation>Filnavnet er ikke tilladt på serveren.</translation>
     </message>
     <message>
         <location filename="../src/libsync/discovery.cpp" line="2170"/>
@@ -4919,27 +4903,110 @@ Bemærk, at logningsindstillinger på kommandolinjen tilsidesætter denne indsti
         <translation>Ignoreret på grund af blokeringslisten &quot;vælg, hvad der skal synkroniseres&quot;</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2204"/>
+        <location filename="../src/libsync/discovery.cpp" line="2167"/>
+        <source>Ignored because it is excluded in &quot;Choose what to sync&quot;</source>
+        <translation>Ignoreret, fordi det er udelukket i &quot;Vælg, hvad der skal synkroniseres&quot;</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="496"/>
+        <source>Reason: the entire filename is forbidden.</source>
+        <translation>Årsag: Hele filnavnet er forbudt.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="499"/>
+        <source>Reason: the filename has a forbidden base name (filename start).</source>
+        <translation>Årsag: Filnavnet har et forbudt basisnavn (filnavnets begyndelse).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="502"/>
+        <source>Reason: the file has a forbidden extension (.%1).</source>
+        <translation>Årsag: Filen har en forbudt filendelse (.%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="505"/>
+        <source>Reason: the filename contains a forbidden character (%1).</source>
+        <translation>Årsag: Filnavnet indeholder et forbudt tegn (%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="661"/>
+        <source>File has extension reserved for virtual files.</source>
+        <translation>Filen har en endelse der er forbeholdt virtuelle filer.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="864"/>
+        <source>Folder is not accessible on the server.</source>
+        <comment>server error</comment>
+        <translation>Mappen er ikke tilgængelig på serveren.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="865"/>
+        <source>File is not accessible on the server.</source>
+        <comment>server error</comment>
+        <translation>Filen er ikke tilgængelig på serveren.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1326"/>
+        <source>Cannot sync due to invalid modification time</source>
+        <translation>Kan ikke synkronisere på grund af ugyldigt ændringstidspunkt</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1342"/>
+        <source>Upload of %1 exceeds %2 of space left in personal files.</source>
+        <translation>Overførsel af %1 overstiger de %2, der er tilbage i personlige filer.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1345"/>
+        <source>Upload of %1 exceeds %2 of space left in folder %3.</source>
+        <translation>Overførsel af %1 overstiger de %2, der er tilbage i mappen %3.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1361"/>
+        <source>Could not upload file, because it is open in &quot;%1&quot;.</source>
+        <translation>Kunne ikke overføre filen, fordi den er åben i &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1397"/>
+        <source>Could not read local file. It will be checked again on a later sync.</source>
+        <translation>Den lokale fil kunne ikke læses. Den bliver tjekket igen ved en senere synkronisering.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1426"/>
+        <source>Error while deleting file record %1 from the database</source>
+        <translation>Fejl under sletning af filposten %1 fra databasen</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="1735"/>
+        <location filename="../src/libsync/discovery.cpp" line="2250"/>
+        <source>Moved to invalid target, restoring</source>
+        <translation>Flyttet til ugyldigt mål, gendanner</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="2101"/>
+        <source>Cannot modify encrypted item because the selected certificate is not valid.</source>
+        <translation>Kan ikke ændre krypteret element, fordi det valgte certifikat ikke er gyldigt.</translation>
+    </message>
+    <message>
+        <location filename="../src/libsync/discovery.cpp" line="2201"/>
         <source>Not allowed because you don&apos;t have permission to add subfolders to that folder</source>
         <translation>Ikke tilladt, fordi du ikke har rettigheder til at tilføje undermapper til denne mappe</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2213"/>
+        <location filename="../src/libsync/discovery.cpp" line="2210"/>
         <source>Not allowed because you don&apos;t have permission to add files in that folder</source>
         <translation>Ikke tilladt, fordi du ikke har rettigheder til at tilføje filer i denne mappe</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2230"/>
+        <location filename="../src/libsync/discovery.cpp" line="2227"/>
         <source>Not allowed to upload this file because it is read-only on the server, restoring</source>
         <translation>Det er ikke tilladt at overføre denne fil, fordi den er skrivebeskyttet på serveren, gendanner</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2267"/>
+        <location filename="../src/libsync/discovery.cpp" line="2264"/>
         <source>Not allowed to remove, restoring</source>
         <translation>Det er ikke tilladt at fjerne, gendanner</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="2440"/>
+        <location filename="../src/libsync/discovery.cpp" line="2437"/>
         <source>Error while reading the database</source>
         <translation>Fejl under læsning af databasen</translation>
     </message>
@@ -5510,15 +5577,15 @@ Bemærk, at logningsindstillinger på kommandolinjen tilsidesætter denne indsti
         <translation>Generelt</translation>
     </message>
     <message>
-        <location filename="../src/gui/settingsdialog.cpp" line="186"/>
-        <source>Advanced</source>
-        <translation>Avanceret</translation>
-    </message>
-    <message>
         <location filename="../src/gui/settingsdialog.cpp" line="190"/>
         <source>Info</source>
         <extracomment>Name of the Info settings page.</extracomment>
         <translation>Info</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/settingsdialog.cpp" line="186"/>
+        <source>Advanced</source>
+        <translation>Avanceret</translation>
     </message>
     <message>
         <location filename="../src/gui/settingsdialog.cpp" line="383"/>
@@ -6075,6 +6142,11 @@ Serveren svarede med fejl: %2</translation>
         <translation>Kan ikke åbne eller oprette den lokale synkroniseringsdatabase. Sørg for, at du har skriveadgang til synkroniseringsmappen.</translation>
     </message>
     <message>
+        <location filename="../src/libsync/syncengine.cpp" line="622"/>
+        <source>Unable to read the &quot;Choose what to sync&quot; settings from the local database</source>
+        <translation>Indstillingerne for &quot;Vælg, hvad der skal synkroniseres&quot; kunne ikke læses fra den lokale database</translation>
+    </message>
+    <message>
         <location filename="../src/libsync/syncengine.cpp" line="1493"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
         <translation>Lav diskplads: Hentninger, der ville reducere den ledige plads til under %1, blev sprunget over.</translation>
@@ -6133,7 +6205,7 @@ Serveren svarede med fejl: %2</translation>
 <context>
     <name>OCC::SyncJournalDb</name>
     <message>
-        <location filename="../src/common/syncjournaldb.cpp" line="1078"/>
+        <location filename="../src/common/syncjournaldb.cpp" line="1083"/>
         <source>Failed to connect database.</source>
         <translation>Kunne ikke oprette forbindelse til databasen.</translation>
     </message>
@@ -7071,29 +7143,29 @@ Serveren svarede med fejl: %2</translation>
         <translation>Ny mappe</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="148"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="195"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="152"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="199"/>
         <source>Failed to create debug archive</source>
         <translation>Fejlsøgningsarkivet kunne ikke oprettes</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="149"/>
-        <location filename="../src/gui/advancedsettings.cpp" line="196"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="153"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="200"/>
         <source>Could not create debug archive in selected location!</source>
         <translation>Kunne ikke oprette fejlsøgningsarkiv på den valgte placering!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="192"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="194"/>
         <source>Could not create debug archive in temporary location!</source>
         <translation>Kunne ikke oprette fejlsøgningsarkiv på den midlertidige placering!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="204"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="206"/>
         <source>Could not remove existing file at destination!</source>
         <translation>Kunne ikke fjerne eksisterende fil på destinationen!</translation>
     </message>
     <message>
-        <location filename="../src/gui/advancedsettings.cpp" line="216"/>
+        <location filename="../src/gui/advancedsettings.cpp" line="218"/>
         <source>Could not move debug archive to selected location!</source>
         <translation>Kunne ikke flytte fejlsøgningsarkivet til den valgte placering!</translation>
     </message>
@@ -7400,22 +7472,22 @@ Serveren svarede med fejl: %2</translation>
 <context>
     <name>ServerPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="29"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="23"/>
         <source>Log in to %1</source>
         <translation>Log ind på %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="38"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="32"/>
         <source>Enter the link to your %1 web interface from the browser or the link to a folder shared with you.</source>
         <translation>Angiv linket til din %1-webgrænseflade fra browseren eller linket til en mappe, der er delt med dig.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="181"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="175"/>
         <source>Log in</source>
         <translation>Log ind</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="196"/>
+        <location filename="../src/gui/wizard/qml/ServerPage.qml" line="190"/>
         <source>Server address</source>
         <translation>Serveradresse</translation>
     </message>
@@ -7641,6 +7713,12 @@ Serveren svarede med fejl: %2</translation>
         <translation>Ny deling</translation>
     </message>
     <message>
+        <location filename="../src/gui/sharing/ShareDialog.qml" line="145"/>
+        <source>Link copied to clipboard</source>
+        <extracomment>Short confirmation shown at the bottom of the share dialog after a link was copied.</extracomment>
+        <translation>Link kopieret til udklipsholderen</translation>
+    </message>
+    <message>
         <location filename="../src/gui/sharing/ShareDialog.qml" line="185"/>
         <source>Back to share details</source>
         <translation>Tilbage til detaljer om delingen</translation>
@@ -7790,47 +7868,47 @@ Serveren svarede med fejl: %2</translation>
 <context>
     <name>SyncOptionsPage</name>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>Virtual files</source>
         <translation>Virtuelle filer</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>File Provider</source>
         <translation>File Provider</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="84"/>
         <source>Virtual files (beta)</source>
         <translation>Virtuelle filer (beta)</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="92"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="86"/>
         <source>Download files on-demand. This feature is in an early preview. Recommended only for testing.</source>
         <translation>Hent filer efter behov. Funktionen er en tidlig prøveudgave og anbefales kun til test.</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="93"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="87"/>
         <source>Download files on-demand</source>
         <translation>Hent filer efter behov</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="101"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="95"/>
         <source>Synchronize everything</source>
         <translation>Synkroniser alt</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="110"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="104"/>
         <source>Choose what to sync</source>
         <translation>Vælg, hvad der skal synkroniseres</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="124"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="118"/>
         <source>Local sync folder</source>
         <translation>Lokal synkroniseringsmappe</translation>
     </message>
     <message>
-        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="156"/>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="150"/>
         <source>Choose</source>
         <translation>Vælg</translation>
     </message>

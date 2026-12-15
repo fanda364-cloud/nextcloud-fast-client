@@ -34,6 +34,11 @@ constexpr const char *editorNamesForDelayedUpload[] = {"PowerPDF"};
 constexpr const char *fileExtensionsToCheckIfOpenForSigning[] = {".pdf"};
 constexpr auto delayIntervalForSyncRetryForOpenedForSigningFilesSeconds = 60;
 constexpr auto delayIntervalForSyncRetryForFilesExceedQuotaSeconds = 60;
+
+constexpr bool isVirtualFileType(CSyncEnums::ItemType type)
+{
+    return type == ItemTypeVirtualFile || type == ItemTypeVirtualFileDownload || type == ItemTypeVirtualFileDehydration;
+}
 }
 
 namespace OCC {
@@ -485,7 +490,7 @@ bool ProcessDirectoryJob::handleExcluded(const QString &path, const Entries &ent
             item->_errorString = tr("The filename cannot be encoded on your file system.");
             break;
         case CSYNC_FILE_EXCLUDE_SERVER_BLACKLISTED:
-            const auto errorString = tr("The filename is blacklisted on the server.");
+            const auto errorString = tr("The filename is not allowed on the server.");
             QString reasonString;
             if (hasForbiddenFilename) {
                 reasonString = tr("Reason: the entire filename is forbidden.");
@@ -2055,13 +2060,9 @@ void ProcessDirectoryJob::processFileFinalize(
 #endif
     }
 
-    if (item->_instruction == CSyncEnums::CSYNC_INSTRUCTION_NONE &&
-        !item->isDirectory() &&
-        _discoveryData->_syncOptions._vfs &&
-        _discoveryData->_syncOptions._vfs->mode() == OCC::Vfs::Off &&
-        (item->_type == CSyncEnums::ItemTypeVirtualFile ||
-         item->_type == CSyncEnums::ItemTypeVirtualFileDownload ||
-         item->_type == CSyncEnums::ItemTypeVirtualFileDehydration)) {
+    const auto &vfs = _discoveryData->_syncOptions._vfs;
+    const auto vfsIsOff = vfs && vfs->mode() == Vfs::Off;
+    if (item->_instruction == CSYNC_INSTRUCTION_NONE && vfsIsOff && isVirtualFileType(item->_type)) {
         item->_instruction = CSyncEnums::CSYNC_INSTRUCTION_UPDATE_METADATA;
         item->_direction = SyncFileItem::Down;
         item->_type = CSyncEnums::ItemTypeFile;
@@ -2118,12 +2119,8 @@ void ProcessDirectoryJob::processFileFinalize(
         recurse = false;
     }
 
-    if (!(item->isDirectory() ||
-          (!_discoveryData->_syncOptions._vfs || _discoveryData->_syncOptions._vfs->mode() != OCC::Vfs::Off) ||
-          item->_type != CSyncEnums::ItemTypeVirtualFile ||
-          item->_type != CSyncEnums::ItemTypeVirtualFileDownload ||
-          item->_type != CSyncEnums::ItemTypeVirtualFileDehydration)) {
-        qCCritical(lcDisco()) << "wong item type for" << item->_file << item->_type;
+    if (vfsIsOff && isVirtualFileType(item->_type)) {
+        qCCritical(lcDisco()) << "Virtual file type with VFS disabled for" << item->_file << item->_type;
         Q_ASSERT(false);
     }
 
@@ -2167,8 +2164,8 @@ void ProcessDirectoryJob::processBlacklisted(const PathTuple &path, const OCC::L
     } else {
         item->_instruction = CSYNC_INSTRUCTION_IGNORE;
         item->_status = SyncFileItem::FileIgnored;
-        item->_errorString = tr("Ignored because of the \"choose what to sync\" blacklist");
-        qCInfo(lcDisco) << "Ignored because of the \"choose what to sync\" blacklist" << item->_file << "direction" << item->_direction;
+        item->_errorString = tr("Ignored because it is excluded in \"Choose what to sync\"");
+        qCInfo(lcDisco) << "Ignored because it is excluded in \"Choose what to sync\"" << item->_file << "direction" << item->_direction;
         _childIgnored = true;
     }
 

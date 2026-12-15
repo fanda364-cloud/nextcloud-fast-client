@@ -944,15 +944,34 @@ void Application::slotownCloudWizardDone(int res)
     }
 }
 
+bool Application::hasLogOutputOverride() const
+{
+    return !_logFile.isEmpty() || !_logDir.isEmpty();
+}
+
+void Application::setTemporaryFolderLoggingEnabled(bool enabled)
+{
+    if (hasLogOutputOverride()) {
+        return;
+    }
+    setupLogOutput(enabled);
+    ConfigFile().setAutomaticLogDir(Logger::instance()->isLoggingToTemporaryFolder());
+}
+
+void Application::setupLogOutput(bool temporaryFolder)
+{
+    const auto config = ConfigFile();
+    const auto expiry = _logExpire > 0 ? _logExpire : config.logExpire();
+    auto logger = Logger::instance();
+    _logFile = logger->configureLogOutput(_logFile, config.logDir(), expiry, temporaryFolder, _logDir);
+    _logDir = logger->explicitLogDir();
+    Q_EMIT logOutputChanged();
+}
+
 void Application::setupLogging()
 {
     // might be called from second instance
     auto logger = Logger::instance();
-    logger->setLogFile(_logFile);
-    if (_logFile.isEmpty()) {
-        logger->setLogDir(_logDir.isEmpty() ? ConfigFile().logDir() : _logDir);
-    }
-    logger->setLogExpire(_logExpire > 0 ? _logExpire : ConfigFile().logExpire());
 #if defined NEXTCLOUD_DEV && NEXTCLOUD_DEV
     logger->setLogFlush(true);
     logger->setLogDebug(true);
@@ -960,17 +979,13 @@ void Application::setupLogging()
     logger->setLogFlush(_logFlush || ConfigFile().logFlush());
     logger->setLogDebug(_logDebug || ConfigFile().logDebug());
 #endif
-    if (!logger->isLoggingToFile() && ConfigFile().automaticLogDir()) {
-        logger->setupTemporaryFolderLogDir();
-    }
 
 #if defined QT_DEBUG
     logger->setLogFlush(true);
     logger->setLogDebug(true);
 #endif
 
-    logger->enterNextLogFile(QStringLiteral("nextcloud.log"), OCC::Logger::LogType::Log);
-    logger->enterNextLogFile(QStringLiteral("permanent_delete.log"), OCC::Logger::LogType::DeleteLog);
+    setupLogOutput(ConfigFile().automaticLogDir());
 
     qCInfo(lcApplication) << "##################" << _theme->appName()
                           << "locale:" << QLocale::system().name()
@@ -983,7 +998,7 @@ void Application::setupLogging()
 
 void Application::slotParseMessage(const QByteArray &message)
 {
-    const auto msg = QString::fromLatin1(message);
+    const auto msg = QString::fromUtf8(message);
     if (msg.startsWith(QLatin1String("MSG_PARSEOPTIONS:"))) {
         const int lengthOfMsgPrefix = 17;
         const auto options = msg.mid(lengthOfMsgPrefix).split(QLatin1Char{'|'});
@@ -1196,7 +1211,7 @@ bool Application::sendMessage(const QString &message)
 
     return true;
 #else
-    return _singleApp.sendMessage(message.toLatin1());
+    return _singleApp.sendMessage(message.toUtf8());
 #endif
 }
 
