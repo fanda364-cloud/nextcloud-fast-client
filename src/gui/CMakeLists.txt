@@ -140,6 +140,8 @@ set(client_SRCS
     openfilemanager.cpp
     owncloudgui.h
     owncloudgui.cpp
+    hejsky/hejskytools.h
+    hejsky/hejskytools.cpp
     owncloudsetupwizard.h
     owncloudsetupwizard.cpp
     passwordinputdialog.h

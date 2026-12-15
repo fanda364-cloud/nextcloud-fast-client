@@ -39,6 +39,7 @@
 #include "networkjobs.h"
 #include "common/utility.h"
 #include "propagateremotemove.h"
+#include "hejsky/hejskytools.h"
 #include "hydrationjob.h"
 
 #include <array>
@@ -1281,6 +1282,24 @@ void SocketApi::command_OPEN_PRIVATE_LINK(const QString &localFile, SocketListen
     internalLinkUrlHelper(localFile, &SocketApi::openPrivateLink);
 }
 
+void SocketApi::command_SHOW_REVIEW(const QString &localFile, SocketListener *)
+{
+    const auto fileData = FileData::get(localFile);
+    const auto record = fileData.journalRecord();
+    if (!fileData.folder || !record.isValid() || !HejskyTools::instance()) {
+        return;
+    }
+    HejskyTools::instance()->showReview(fileData.folder->accountState()->account(), record.numericFileId(),
+        QFileInfo(fileData.localPath).fileName());
+}
+
+void SocketApi::command_SEARCH_NAS(const QString &, SocketListener *)
+{
+    if (HejskyTools::instance()) {
+        HejskyTools::instance()->showSearch();
+    }
+}
+
 void SocketApi::command_SHARE_FOR_CLIENT(const QString &localFile, SocketListener *)
 {
 #ifndef OWNCLOUD_TEST
@@ -1568,6 +1587,10 @@ void SocketApi::sendSharingContextMenuOptions(const FileData &fileData, SocketLi
 
     // hejskymedia patch
     if (itemEncryptionFlag == SharingContextItemEncryptedFlag::NotEncryptedItem && isOnTheServer) {
+        if (!record.isDirectory()) {
+            listener->sendMessage(QLatin1String("MENU_ITEM:SHOW_REVIEW::") + QStringLiteral("Komentáře a stav (Pro Player)"));
+        }
+        listener->sendMessage(QLatin1String("MENU_ITEM:SEARCH_NAS::") + QStringLiteral("Hledat na NASce… (Ctrl+Alt+N)"));
         listener->sendMessage(QLatin1String("MENU_ITEM:SHARE_FOR_CLIENT::") + QStringLiteral("Sdílet klientovi (heslo, 14 dní)"));
         const auto serverPath = QDir::cleanPath(fileData.serverRelativePath);
         if (serverPath != QLatin1String("/Archiv") && !serverPath.startsWith(QLatin1String("/Archiv/"))) {

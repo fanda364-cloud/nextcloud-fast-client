@@ -1,8 +1,29 @@
+diff --git a/src/gui/CMakeLists.txt b/src/gui/CMakeLists.txt
+index fda128b..2aaa8d8 100644
+--- a/src/gui/CMakeLists.txt
++++ b/src/gui/CMakeLists.txt
+@@ -140,6 +140,8 @@ set(client_SRCS
+     openfilemanager.cpp
+     owncloudgui.h
+     owncloudgui.cpp
++    hejsky/hejskytools.h
++    hejsky/hejskytools.cpp
+     owncloudsetupwizard.h
+     owncloudsetupwizard.cpp
+     passwordinputdialog.h
 diff --git a/src/gui/owncloudgui.cpp b/src/gui/owncloudgui.cpp
-index 9748c90..cce6a5a 100644
+index 9748c90..3e623c6 100644
 --- a/src/gui/owncloudgui.cpp
 +++ b/src/gui/owncloudgui.cpp
-@@ -56,6 +56,10 @@
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include "owncloudgui.h"
++#include "hejsky/hejskytools.h"
+ 
+ #include "account.h"
+ #include "accountmanager.h"
+@@ -56,6 +57,10 @@
  #endif
  
  #include <QClipboard>
@@ -13,7 +34,7 @@ index 9748c90..cce6a5a 100644
  #include <QDesktopServices>
  #include <QDir>
  #include <QFileDialog>
-@@ -91,6 +95,68 @@ Q_LOGGING_CATEGORY(lcOwnCloudGui, "com.nextcloud.owncloudgui")
+@@ -91,6 +96,68 @@ Q_LOGGING_CATEGORY(lcOwnCloudGui, "com.nextcloud.owncloudgui")
  
  const char propertyAccountC[] = "oc_account";
  
@@ -82,10 +103,14 @@ index 9748c90..cce6a5a 100644
  ownCloudGui::ownCloudGui(Application *parent)
      : QObject(parent)
      , _tray(nullptr)
-@@ -136,6 +202,15 @@ ownCloudGui::ownCloudGui(Application *parent)
+@@ -136,6 +203,19 @@ ownCloudGui::ownCloudGui(Application *parent)
      connect(folderMan, &FolderMan::folderSyncStateChange, this, &ownCloudGui::slotSyncStateChange);
      connect(folderMan, &FolderMan::folderSyncStateChange, this, &ownCloudGui::slotComputeOverallSyncStatus);
  
++    // hejskymedia patch: NAS status, search hotkey, reviews, dark look
++    auto hejskyTools = new HejskyTools(this);
++    connect(hejskyTools, &HejskyTools::nasStatusChanged, this, &ownCloudGui::slotComputeOverallSyncStatus);
++
 +    // hejskymedia patch: refresh the tray speed once per second while something transfers
 +    _speedTimer.setInterval(1000);
 +    connect(&_speedTimer, &QTimer::timeout, this, [this] {
@@ -98,7 +123,7 @@ index 9748c90..cce6a5a 100644
  
  #ifdef BUILD_FILE_PROVIDER_MODULE
      connect(Mac::FileProvider::instance()->service(), &Mac::FileProviderService::syncStateChanged, this, &ownCloudGui::slotComputeOverallSyncStatus);
-@@ -489,6 +564,11 @@ void ownCloudGui::slotComputeOverallSyncStatus()
+@@ -489,6 +569,11 @@ void ownCloudGui::slotComputeOverallSyncStatus()
      }
  
      QIcon statusIcon = Theme::instance()->syncStateIcon(iconStatus, true);
@@ -110,13 +135,16 @@ index 9748c90..cce6a5a 100644
      _tray->setIcon(statusIcon);
  
      // create the tray blob message, check if we have an defined state
-@@ -527,7 +607,10 @@ void ownCloudGui::slotComputeOverallSyncStatus()
+@@ -527,7 +612,13 @@ void ownCloudGui::slotComputeOverallSyncStatus()
  #endif
          trayMessage = allStatusStrings.join(QLatin1String("\n"));
  #endif
 -        _tray->setToolTip(trayMessage);
 +        if (_showingSpeed) {
 +            trayMessage = speedText(transferBandwidth) + QLatin1Char('\n') + trayMessage;
++        }
++        if (const auto tools = HejskyTools::instance(); tools && !tools->nasSummary().isEmpty()) {
++            trayMessage = tools->nasSummary() + QLatin1Char('\n') + trayMessage;
 +        }
 +        _tray->setToolTip(trayMessage.left(127));
      } else {
@@ -138,10 +166,10 @@ index c011588..929da69 100644
  
  } // namespace OCC
 diff --git a/src/gui/socketapi/socketapi.cpp b/src/gui/socketapi/socketapi.cpp
-index 2b6688a..06def64 100644
+index 2b6688a..92eb7e9 100644
 --- a/src/gui/socketapi/socketapi.cpp
 +++ b/src/gui/socketapi/socketapi.cpp
-@@ -34,7 +34,11 @@
+@@ -34,7 +34,12 @@
  #include "guiutility.h"
  #ifndef OWNCLOUD_TEST
  #include "sharemanager.h"
@@ -150,10 +178,11 @@ index 2b6688a..06def64 100644
 +#include "networkjobs.h"
 +#include "common/utility.h"
 +#include "propagateremotemove.h"
++#include "hejsky/hejskytools.h"
  #include "hydrationjob.h"
  
  #include <array>
-@@ -60,6 +64,9 @@
+@@ -60,6 +65,9 @@
  #include <QWidget>
  
  #include <QDesktopServices>
@@ -163,7 +192,7 @@ index 2b6688a..06def64 100644
  
  #include <QProcess>
  #include <QStandardPaths>
-@@ -202,6 +209,38 @@ static QString sanitizeSocketApiMenuText(QString text)
+@@ -202,6 +210,38 @@ static QString sanitizeSocketApiMenuText(QString text)
      return text;
  }
  
@@ -202,7 +231,7 @@ index 2b6688a..06def64 100644
  void setClipboardText(const QString &text)
  {
  #ifdef HAVE_KGUIADDONS
-@@ -1044,6 +1083,169 @@ public:
+@@ -1044,6 +1084,169 @@ public:
  
  #endif
  
@@ -372,10 +401,28 @@ index 2b6688a..06def64 100644
  // Builds the internal link from the journal file ID and calls the target.
  void SocketApi::internalLinkUrlHelper(const QString &localFile, void (*targetFun)(const QString &url)) const
  {
-@@ -1079,6 +1281,47 @@ void SocketApi::command_OPEN_PRIVATE_LINK(const QString &localFile, SocketListen
+@@ -1079,6 +1282,65 @@ void SocketApi::command_OPEN_PRIVATE_LINK(const QString &localFile, SocketListen
      internalLinkUrlHelper(localFile, &SocketApi::openPrivateLink);
  }
  
++void SocketApi::command_SHOW_REVIEW(const QString &localFile, SocketListener *)
++{
++    const auto fileData = FileData::get(localFile);
++    const auto record = fileData.journalRecord();
++    if (!fileData.folder || !record.isValid() || !HejskyTools::instance()) {
++        return;
++    }
++    HejskyTools::instance()->showReview(fileData.folder->accountState()->account(), record.numericFileId(),
++        QFileInfo(fileData.localPath).fileName());
++}
++
++void SocketApi::command_SEARCH_NAS(const QString &, SocketListener *)
++{
++    if (HejskyTools::instance()) {
++        HejskyTools::instance()->showSearch();
++    }
++}
++
 +void SocketApi::command_SHARE_FOR_CLIENT(const QString &localFile, SocketListener *)
 +{
 +#ifndef OWNCLOUD_TEST
@@ -420,7 +467,7 @@ index 2b6688a..06def64 100644
  void SocketApi::command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, SocketListener *)
  {
      const QStringList files = split(filesArg);
-@@ -1124,7 +1367,7 @@ void SocketApi::command_MAKE_ONLINE_ONLY(const QString &filesArg, SocketListener
+@@ -1124,7 +1386,7 @@ void SocketApi::command_MAKE_ONLINE_ONLY(const QString &filesArg, SocketListener
  
  void SocketApi::copyUrlToClipboard(const QString &link)
  {
@@ -429,12 +476,16 @@ index 2b6688a..06def64 100644
  }
  
  void SocketApi::command_RESOLVE_CONFLICT(const QString &localFile, SocketListener *)
-@@ -1323,6 +1566,15 @@ void SocketApi::sendSharingContextMenuOptions(const FileData &fileData, SocketLi
+@@ -1323,6 +1585,19 @@ void SocketApi::sendSharingContextMenuOptions(const FileData &fileData, SocketLi
          listener->sendMessage(QLatin1String("MENU_ITEM:COPY_PRIVATE_LINK") + flagString + contextMenuCopyInternalLinkText());
      }
  
 +    // hejskymedia patch
 +    if (itemEncryptionFlag == SharingContextItemEncryptedFlag::NotEncryptedItem && isOnTheServer) {
++        if (!record.isDirectory()) {
++            listener->sendMessage(QLatin1String("MENU_ITEM:SHOW_REVIEW::") + QStringLiteral("Komentáře a stav (Pro Player)"));
++        }
++        listener->sendMessage(QLatin1String("MENU_ITEM:SEARCH_NAS::") + QStringLiteral("Hledat na NASce… (Ctrl+Alt+N)"));
 +        listener->sendMessage(QLatin1String("MENU_ITEM:SHARE_FOR_CLIENT::") + QStringLiteral("Sdílet klientovi (heslo, 14 dní)"));
 +        const auto serverPath = QDir::cleanPath(fileData.serverRelativePath);
 +        if (serverPath != QLatin1String("/Archiv") && !serverPath.startsWith(QLatin1String("/Archiv/"))) {
@@ -446,13 +497,15 @@ index 2b6688a..06def64 100644
      // and the copy option is more general.
      //listener->sendMessage(QLatin1String("MENU_ITEM:EMAIL_PRIVATE_LINK") + flagString + tr("Send private link by email …"));
 diff --git a/src/gui/socketapi/socketapi.h b/src/gui/socketapi/socketapi.h
-index 5aa7bca..8fb27d7 100644
+index 5aa7bca..c1a86e9 100644
 --- a/src/gui/socketapi/socketapi.h
 +++ b/src/gui/socketapi/socketapi.h
-@@ -143,6 +143,8 @@ private:
+@@ -143,6 +143,10 @@ private:
      Q_INVOKABLE void command_COPY_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
      Q_INVOKABLE void command_EMAIL_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
      Q_INVOKABLE void command_OPEN_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
++    Q_INVOKABLE void command_SHOW_REVIEW(const QString &localFile, OCC::SocketListener *listener);
++    Q_INVOKABLE void command_SEARCH_NAS(const QString &argument, OCC::SocketListener *listener);
 +    Q_INVOKABLE void command_SHARE_FOR_CLIENT(const QString &localFile, OCC::SocketListener *listener);
 +    Q_INVOKABLE void command_ARCHIVE_ITEM(const QString &localFile, OCC::SocketListener *listener);
      Q_INVOKABLE void command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, OCC::SocketListener *listener);

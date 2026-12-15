@@ -5,6 +5,7 @@
  */
 
 #include "owncloudgui.h"
+#include "hejsky/hejskytools.h"
 
 #include "account.h"
 #include "accountmanager.h"
@@ -201,6 +202,10 @@ ownCloudGui::ownCloudGui(Application *parent)
     FolderMan *folderMan = FolderMan::instance();
     connect(folderMan, &FolderMan::folderSyncStateChange, this, &ownCloudGui::slotSyncStateChange);
     connect(folderMan, &FolderMan::folderSyncStateChange, this, &ownCloudGui::slotComputeOverallSyncStatus);
+
+    // hejskymedia patch: NAS status, search hotkey, reviews, dark look
+    auto hejskyTools = new HejskyTools(this);
+    connect(hejskyTools, &HejskyTools::nasStatusChanged, this, &ownCloudGui::slotComputeOverallSyncStatus);
 
     // hejskymedia patch: refresh the tray speed once per second while something transfers
     _speedTimer.setInterval(1000);
@@ -609,6 +614,9 @@ void ownCloudGui::slotComputeOverallSyncStatus()
 #endif
         if (_showingSpeed) {
             trayMessage = speedText(transferBandwidth) + QLatin1Char('\n') + trayMessage;
+        }
+        if (const auto tools = HejskyTools::instance(); tools && !tools->nasSummary().isEmpty()) {
+            trayMessage = tools->nasSummary() + QLatin1Char('\n') + trayMessage;
         }
         _tray->setToolTip(trayMessage.left(127));
     } else {
