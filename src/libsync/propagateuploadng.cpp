@@ -20,6 +20,8 @@
 #include "common/asserts.h"
 
 #include <QNetworkAccessManager>
+#include <QBuffer>
+#include <QFile>
 #include <QFileInfo>
 #include <QDir>
 #include <cmath>
@@ -365,13 +367,41 @@ void PropagateUploadFileNG::startNextChunk()
         abortWithError(SyncFileItem::FileLocked, tr("File is locked preventing syncing it", "Generic warning message when a locked file cannot be synced"));
         return;
     }
-    auto device = std::make_unique<UploadDevice>(fileName, _sent, _currentChunkSize, &propagator()->_bandwidthManager);
-    if (!device->open(QIODevice::ReadOnly)) {
-        qCWarning(lcPropagateUploadNG) << "Could not prepare upload device: " << device->errorString();
+    // hejskymedia patch: without an upload limit, load the chunk into memory and hand Qt a
+    // QBuffer. Qt then sends it straight from memory on its network thread instead of pulling
+    // small pieces from the file through the GUI thread, which capped uploads at ~60 MB/s.
+    std::unique_ptr<QIODevice> uploadDevice;
+    UploadDevice *throttledDevice = nullptr;
+    constexpr qint64 maxInMemoryChunk = 512LL * 1024 * 1024;
+    if (propagator()->_uploadLimit == 0 && _currentChunkSize <= maxInMemoryChunk) {
+        QFile file;
+        file.setFileName(fileName);
+        QString openError;
+        if (!FileSystem::openAndSeekFileSharedRead(&file, &openError, _sent)) {
+            abortWithError(SyncFileItem::SoftError, openError);
+            return;
+        }
+        QByteArray data = file.read(_currentChunkSize);
+        file.close();
+        if (data.size() != _currentChunkSize) {
+            abortWithError(SyncFileItem::SoftError, tr("Local file changed during sync."));
+            return;
+        }
+        auto buffer = std::make_unique<QBuffer>();
+        buffer->setData(data);
+        buffer->open(QIODevice::ReadOnly);
+        uploadDevice = std::move(buffer);
+    } else {
+        auto device = std::make_unique<UploadDevice>(fileName, _sent, _currentChunkSize, &propagator()->_bandwidthManager);
+        if (!device->open(QIODevice::ReadOnly)) {
+            qCWarning(lcPropagateUploadNG) << "Could not prepare upload device: " << device->errorString();
 
-        // Soft error because this is likely caused by the user modifying his files while syncing
-        abortWithError(SyncFileItem::SoftError, device->errorString());
-        return;
+            // Soft error because this is likely caused by the user modifying his files while syncing
+            abortWithError(SyncFileItem::SoftError, device->errorString());
+            return;
+        }
+        throttledDevice = device.get();
+        uploadDevice = std::move(device);
     }
 
     QMap<QByteArray, QByteArray> headers;
@@ -384,14 +414,15 @@ void PropagateUploadFileNG::startNextChunk()
     const auto url = chunkUrl(_currentChunk);
 
     // job takes ownership of device via a QScopedPointer. Job deletes itself when finishing
-    const auto devicePtr = device.get(); // for connections later
-    const auto job = new PUTFileJob(propagator()->account(), url, std::move(device), headers, _currentChunk, this);
+    const auto job = new PUTFileJob(propagator()->account(), url, std::move(uploadDevice), headers, _currentChunk, this);
     _jobs.append(job);
     connect(job, &PUTFileJob::finishedSignal, this, &PropagateUploadFileNG::slotPutFinished);
     connect(job, &PUTFileJob::uploadProgress,
         this, &PropagateUploadFileNG::slotUploadProgress);
-    connect(job, &PUTFileJob::uploadProgress,
-        devicePtr, &UploadDevice::slotJobUploadProgress);
+    if (throttledDevice) {
+        connect(job, &PUTFileJob::uploadProgress,
+            throttledDevice, &UploadDevice::slotJobUploadProgress);
+    }
     connect(job, &QObject::destroyed, this, &PropagateUploadFileCommon::slotJobDestroyed);
     job->start();
     propagator()->_activeJobList.append(this);
