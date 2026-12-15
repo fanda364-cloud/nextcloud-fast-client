@@ -354,6 +354,7 @@ void OCC::HydrationJob::handleNewConnection()
     qCInfo(lcHydration) << "Got new connection starting GETFileJob" << _requestId << _folderPath;
     _transferDataSocket = _transferDataServer->nextPendingConnection();
     _job = new GETFileJob(_account, Utility::trailingSlashPath(_remoteSyncRootPath) + _folderPath, _transferDataSocket, {}, {}, 0, this);
+    _job->setPriority(true); // hejskymedia patch: the user is waiting for this file
     if (_fileTotalSize >= 0) {
         _job->setDecompressionThresholdBase(_fileTotalSize);
     }

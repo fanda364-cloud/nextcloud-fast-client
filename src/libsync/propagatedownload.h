@@ -45,6 +45,9 @@ class OWNCLOUDSYNC_EXPORT GETFileJob : public AbstractNetworkJob
 
     /// Will be set to true once we've seen a 2xx response header
     bool _saveBodyToFile = false;
+    bool _priority = false;
+    bool _yieldScheduled = false;
+    static int s_activePriorityJobs;
     qint64 _decompressionThresholdBase = 0;
 
 protected:
@@ -64,7 +67,13 @@ public:
         if (_bandwidthManager) {
             _bandwidthManager->unregisterDownloadJob(this);
         }
+        setPriority(false);
     }
+
+    // hejskymedia patch: a priority download (a file the user just opened) makes all
+    // other downloads slow down to a trickle until it is done.
+    void setPriority(bool priority);
+    [[nodiscard]] bool isPriority() const { return _priority; }
 
     void start() override;
     bool finished() override

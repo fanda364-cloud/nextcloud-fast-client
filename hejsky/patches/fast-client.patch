@@ -473,10 +473,18 @@ index 7e4e998..54d0b73 100644
  
  /* The maximum number of active jobs in parallel  */
 diff --git a/src/libsync/propagatedownload.cpp b/src/libsync/propagatedownload.cpp
-index a973a2c..160d6b3 100644
+index a973a2c..944d7e4 100644
 --- a/src/libsync/propagatedownload.cpp
 +++ b/src/libsync/propagatedownload.cpp
-@@ -137,9 +137,20 @@ void GETFileJob::start()
+@@ -8,6 +8,7 @@
+ #include "libsync/creds/abstractcredentials.h"
+ #include "owncloudpropagator_p.h"
+ #include "propagatedownload.h"
++#include <QTimer>
+ #include "networkjobs.h"
+ #include "account.h"
+ #include "common/syncjournaldb.h"
+@@ -137,9 +138,20 @@ void GETFileJob::start()
      AbstractNetworkJob::start();
  }
  
@@ -498,7 +506,7 @@ index a973a2c..160d6b3 100644
  
      connect(reply, &QNetworkReply::metaDataChanged, this, &GETFileJob::slotMetaDataChanged);
      connect(reply, &QIODevice::readyRead, this, &GETFileJob::slotReadyRead);
-@@ -151,7 +162,7 @@ void GETFileJob::slotMetaDataChanged()
+@@ -151,7 +163,7 @@ void GETFileJob::slotMetaDataChanged()
  {
      // For some reason setting the read buffer in GETFileJob::start doesn't seem to go
      // through the HTTP layer thread(?)
@@ -507,10 +515,21 @@ index a973a2c..160d6b3 100644
  
      int httpStatus = reply()->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
  
-@@ -258,9 +269,17 @@ void GETFileJob::setChoked(bool c)
+@@ -258,9 +270,28 @@ void GETFileJob::setChoked(bool c)
      QMetaObject::invokeMethod(this, "slotReadyRead", Qt::QueuedConnection);
  }
  
++int GETFileJob::s_activePriorityJobs = 0;
++
++void GETFileJob::setPriority(bool priority)
++{
++    if (priority == _priority) {
++        return;
++    }
++    _priority = priority;
++    s_activePriorityJobs += priority ? 1 : -1;
++}
++
 +bool GETFileJob::useLargeBuffers() const
 +{
 +    return !_bandwidthLimited && !qobject_cast<const GETEncryptedFileJob *>(this);
@@ -525,7 +544,7 @@ index a973a2c..160d6b3 100644
      QMetaObject::invokeMethod(this, "slotReadyRead", Qt::QueuedConnection);
  }
  
-@@ -289,7 +308,7 @@ void GETFileJob::slotReadyRead()
+@@ -289,10 +320,25 @@ void GETFileJob::slotReadyRead()
      if (!reply()) {
          return;
      }
@@ -533,8 +552,40 @@ index a973a2c..160d6b3 100644
 +    const qint64 bufferSize = qMin(useLargeBuffers() ? largeReadChunk : smallReadChunk, reply()->bytesAvailable());
      QByteArray buffer(bufferSize, Qt::Uninitialized);
  
++    // hejskymedia patch: while the user waits for an opened file, other downloads only
++    // take a trickle (64 KB every 50 ms) so the opened file gets the full line.
++    const bool yieldToPriority = !_priority && s_activePriorityJobs > 0;
++    qint64 yieldBudget = yieldToPriority ? 64 * 1024 : -1;
++
      while (reply()->bytesAvailable() > 0 && _saveBodyToFile) {
-@@ -316,7 +335,7 @@ void GETFileJob::slotReadyRead()
++        if (yieldBudget == 0) {
++            if (!_yieldScheduled) {
++                _yieldScheduled = true;
++                QTimer::singleShot(50, this, [this] {
++                    _yieldScheduled = false;
++                    slotReadyRead();
++                });
++            }
++            return;
++        }
+         if (_bandwidthChoked) {
+             qCWarning(lcGetJob) << "Download choked";
+             break;
+@@ -307,7 +353,13 @@ void GETFileJob::slotReadyRead()
+             _bandwidthQuota -= toRead;
+         }
+ 
++        if (yieldBudget > 0) {
++            toRead = qMin(toRead, yieldBudget);
++        }
+         const qint64 readBytes = reply()->read(buffer.data(), toRead);
++        if (yieldBudget > 0 && readBytes > 0) {
++            yieldBudget -= readBytes;
++        }
+         if (readBytes < 0) {
+             _errorString = networkReplyErrorString(*reply());
+             _errorStatus = SyncFileItem::NormalError;
+@@ -316,7 +368,7 @@ void GETFileJob::slotReadyRead()
              return;
          }
  
@@ -543,11 +594,44 @@ index a973a2c..160d6b3 100644
          if (writtenBytes != readBytes) {
              _errorString = _device->errorString();
              _errorStatus = SyncFileItem::NormalError;
+@@ -327,6 +379,7 @@ void GETFileJob::slotReadyRead()
+     }
+ 
+     if (reply()->isFinished() && (reply()->bytesAvailable() == 0 || !_saveBodyToFile)) {
++        setPriority(false);
+         qCDebug(lcGetJob) << "Get file job finished bytesAvailable/_saveBodyToFile:" << reply()->bytesAvailable() << "/" << _saveBodyToFile ;
+         if (_bandwidthManager) {
+             _bandwidthManager->unregisterDownloadJob(this);
 diff --git a/src/libsync/propagatedownload.h b/src/libsync/propagatedownload.h
-index 19ec5c5..4c639e8 100644
+index 19ec5c5..0537b89 100644
 --- a/src/libsync/propagatedownload.h
 +++ b/src/libsync/propagatedownload.h
-@@ -92,6 +92,7 @@ public:
+@@ -45,6 +45,9 @@ class OWNCLOUDSYNC_EXPORT GETFileJob : public AbstractNetworkJob
+ 
+     /// Will be set to true once we've seen a 2xx response header
+     bool _saveBodyToFile = false;
++    bool _priority = false;
++    bool _yieldScheduled = false;
++    static int s_activePriorityJobs;
+     qint64 _decompressionThresholdBase = 0;
+ 
+ protected:
+@@ -64,8 +67,14 @@ public:
+         if (_bandwidthManager) {
+             _bandwidthManager->unregisterDownloadJob(this);
+         }
++        setPriority(false);
+     }
+ 
++    // hejskymedia patch: a priority download (a file the user just opened) makes all
++    // other downloads slow down to a trickle until it is done.
++    void setPriority(bool priority);
++    [[nodiscard]] bool isPriority() const { return _priority; }
++
+     void start() override;
+     bool finished() override
+     {
+@@ -92,6 +101,7 @@ public:
      void setBandwidthLimited(bool b);
      void giveBandwidthQuota(qint64 q);
      qint64 currentDownloadPosition();
@@ -636,3 +720,15 @@ index a96ab88..342d868 100644
      connect(job, &QObject::destroyed, this, &PropagateUploadFileCommon::slotJobDestroyed);
      job->start();
      propagator()->_activeJobList.append(this);
+diff --git a/src/libsync/vfs/cfapi/hydrationjob.cpp b/src/libsync/vfs/cfapi/hydrationjob.cpp
+index dc03117..b8c21ce 100644
+--- a/src/libsync/vfs/cfapi/hydrationjob.cpp
++++ b/src/libsync/vfs/cfapi/hydrationjob.cpp
+@@ -354,6 +354,7 @@ void OCC::HydrationJob::handleNewConnection()
+     qCInfo(lcHydration) << "Got new connection starting GETFileJob" << _requestId << _folderPath;
+     _transferDataSocket = _transferDataServer->nextPendingConnection();
+     _job = new GETFileJob(_account, Utility::trailingSlashPath(_remoteSyncRootPath) + _folderPath, _transferDataSocket, {}, {}, 0, this);
++    _job->setPriority(true); // hejskymedia patch: the user is waiting for this file
+     if (_fileTotalSize >= 0) {
+         _job->setDecompressionThresholdBase(_fileTotalSize);
+     }

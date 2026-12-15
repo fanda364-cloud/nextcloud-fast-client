@@ -8,6 +8,7 @@
 #include "libsync/creds/abstractcredentials.h"
 #include "owncloudpropagator_p.h"
 #include "propagatedownload.h"
+#include <QTimer>
 #include "networkjobs.h"
 #include "account.h"
 #include "common/syncjournaldb.h"
@@ -269,6 +270,17 @@ void GETFileJob::setChoked(bool c)
     QMetaObject::invokeMethod(this, "slotReadyRead", Qt::QueuedConnection);
 }
 
+int GETFileJob::s_activePriorityJobs = 0;
+
+void GETFileJob::setPriority(bool priority)
+{
+    if (priority == _priority) {
+        return;
+    }
+    _priority = priority;
+    s_activePriorityJobs += priority ? 1 : -1;
+}
+
 bool GETFileJob::useLargeBuffers() const
 {
     return !_bandwidthLimited && !qobject_cast<const GETEncryptedFileJob *>(this);
@@ -311,7 +323,22 @@ void GETFileJob::slotReadyRead()
     const qint64 bufferSize = qMin(useLargeBuffers() ? largeReadChunk : smallReadChunk, reply()->bytesAvailable());
     QByteArray buffer(bufferSize, Qt::Uninitialized);
 
+    // hejskymedia patch: while the user waits for an opened file, other downloads only
+    // take a trickle (64 KB every 50 ms) so the opened file gets the full line.
+    const bool yieldToPriority = !_priority && s_activePriorityJobs > 0;
+    qint64 yieldBudget = yieldToPriority ? 64 * 1024 : -1;
+
     while (reply()->bytesAvailable() > 0 && _saveBodyToFile) {
+        if (yieldBudget == 0) {
+            if (!_yieldScheduled) {
+                _yieldScheduled = true;
+                QTimer::singleShot(50, this, [this] {
+                    _yieldScheduled = false;
+                    slotReadyRead();
+                });
+            }
+            return;
+        }
         if (_bandwidthChoked) {
             qCWarning(lcGetJob) << "Download choked";
             break;
@@ -326,7 +353,13 @@ void GETFileJob::slotReadyRead()
             _bandwidthQuota -= toRead;
         }
 
+        if (yieldBudget > 0) {
+            toRead = qMin(toRead, yieldBudget);
+        }
         const qint64 readBytes = reply()->read(buffer.data(), toRead);
+        if (yieldBudget > 0 && readBytes > 0) {
+            yieldBudget -= readBytes;
+        }
         if (readBytes < 0) {
             _errorString = networkReplyErrorString(*reply());
             _errorStatus = SyncFileItem::NormalError;
@@ -346,6 +379,7 @@ void GETFileJob::slotReadyRead()
     }
 
     if (reply()->isFinished() && (reply()->bytesAvailable() == 0 || !_saveBodyToFile)) {
+        setPriority(false);
         qCDebug(lcGetJob) << "Get file job finished bytesAvailable/_saveBodyToFile:" << reply()->bytesAvailable() << "/" << _saveBodyToFile ;
         if (_bandwidthManager) {
             _bandwidthManager->unregisterDownloadJob(this);
