@@ -137,6 +137,327 @@ index c011588..929da69 100644
  };
  
  } // namespace OCC
+diff --git a/src/gui/socketapi/socketapi.cpp b/src/gui/socketapi/socketapi.cpp
+index 2b6688a..06def64 100644
+--- a/src/gui/socketapi/socketapi.cpp
++++ b/src/gui/socketapi/socketapi.cpp
+@@ -34,7 +34,11 @@
+ #include "guiutility.h"
+ #ifndef OWNCLOUD_TEST
+ #include "sharemanager.h"
++#include "systray.h"
+ #endif
++#include "networkjobs.h"
++#include "common/utility.h"
++#include "propagateremotemove.h"
+ #include "hydrationjob.h"
+ 
+ #include <array>
+@@ -60,6 +64,9 @@
+ #include <QWidget>
+ 
+ #include <QDesktopServices>
++#include <QDate>
++#include <QHostAddress>
++#include <QRandomGenerator>
+ 
+ #include <QProcess>
+ #include <QStandardPaths>
+@@ -202,6 +209,38 @@ static QString sanitizeSocketApiMenuText(QString text)
+     return text;
+ }
+ 
++// hejskymedia patch: links copied for other people must use the public domain,
++// not the LAN address the client talks to.
++static QString hejskyPublicBaseUrl()
++{
++    const auto env = qEnvironmentVariable("HEJSKY_PUBLIC_URL");
++    return env.isEmpty() ? QStringLiteral("https://hejsky.cz") : env;
++}
++
++static QString toPublicUrl(const QString &link)
++{
++    QUrl url(link);
++    if (!url.isValid() || url.host().isEmpty()) {
++        return link;
++    }
++    const auto host = url.host();
++    const QHostAddress address(host);
++    const bool isLocal = host == QLatin1String("localhost")
++        || (!address.isNull()
++            && (address.isLoopback()
++                || address.isInSubnet(QHostAddress(QStringLiteral("10.0.0.0")), 8)
++                || address.isInSubnet(QHostAddress(QStringLiteral("172.16.0.0")), 12)
++                || address.isInSubnet(QHostAddress(QStringLiteral("192.168.0.0")), 16)));
++    if (!isLocal) {
++        return link;
++    }
++    const QUrl base(hejskyPublicBaseUrl());
++    url.setScheme(base.scheme());
++    url.setHost(base.host());
++    url.setPort(base.port());
++    return url.toString(QUrl::FullyEncoded);
++}
++
+ void setClipboardText(const QString &text)
+ {
+ #ifdef HAVE_KGUIADDONS
+@@ -1044,6 +1083,169 @@ public:
+ 
+ #endif
+ 
++#ifndef OWNCLOUD_TEST
++
++// hejskymedia patch: "Share with client" - new public link with a random password and a
++// 14-day expiry; link (on hejsky.cz) and password are copied to the clipboard together.
++class ClientLinkShare : public QObject
++{
++    Q_OBJECT
++public:
++    ClientLinkShare(const AccountPtr &account, const QString &serverPath, const QString &displayName, QObject *parent)
++        : QObject(parent)
++        , _shareManager(account)
++        , _serverPath(serverPath)
++        , _displayName(displayName)
++    {
++        connect(&_shareManager, &ShareManager::linkShareCreated, this, &ClientLinkShare::created);
++        connect(&_shareManager, &ShareManager::serverError, this, &ClientLinkShare::failed);
++        connect(&_shareManager, &ShareManager::linkShareRequiresPassword, this, [this](const QString &message) {
++            failed(0, message);
++        });
++    }
++
++    void run()
++    {
++        _password = generatePassword();
++        _shareManager.createLinkShare(_serverPath, QStringLiteral("Klient %1").arg(QDate::currentDate().toString(QStringLiteral("d. M. yyyy"))), _password);
++    }
++
++private Q_SLOTS:
++    void created(const QSharedPointer<OCC::LinkShare> &share)
++    {
++        _share = share;
++        _link = toPublicUrl(share->getLink().toString());
++        connect(share.data(), &LinkShare::expireDateSet, this, &ClientLinkShare::finish);
++        connect(share.data(), &Share::serverError, this, [this](int, const QString &) {
++            _expiryFailed = true;
++            finish();
++        });
++        share->setExpireDate(QDate::currentDate().addDays(14));
++    }
++
++    void finish()
++    {
++        if (_done) {
++            return;
++        }
++        _done = true;
++        auto text = QStringLiteral("%1\nHeslo: %2").arg(_link, _password);
++        if (!_expiryFailed) {
++            text += QStringLiteral("\nPlatnost do: %1").arg(QDate::currentDate().addDays(14).toString(QStringLiteral("d. M. yyyy")));
++        }
++        setClipboardText(text);
++        Systray::instance()->showMessage(QStringLiteral("Odkaz pro klienta je ve schránce"),
++            QStringLiteral("%1 – odkaz s heslem, platí 14 dní.").arg(_displayName));
++        deleteLater();
++    }
++
++    void failed(int code, const QString &message)
++    {
++        qCWarning(lcPublicLink) << "Client share failed" << code << message;
++        QMessageBox::warning(nullptr, QStringLiteral("Sdílení se nepovedlo"), message);
++        deleteLater();
++    }
++
++private:
++    static QString generatePassword()
++    {
++        // no easily confused characters (0/O, 1/l/I)
++        static const QString chars = QStringLiteral("abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789");
++        QString password;
++        for (int i = 0; i < 12; ++i) {
++            password += chars.at(QRandomGenerator::system()->bounded(chars.size()));
++        }
++        return password;
++    }
++
++    ShareManager _shareManager;
++    QSharedPointer<LinkShare> _share;
++    QString _serverPath;
++    QString _displayName;
++    QString _password;
++    QString _link;
++    bool _expiryFailed = false;
++    bool _done = false;
++};
++
++// hejskymedia patch: "Archive" - moves a finished job on the server into
++// /Archiv/<year>/<same path>. The next sync then removes it from this PC.
++class ArchiveItemJob : public QObject
++{
++    Q_OBJECT
++public:
++    ArchiveItemJob(Folder *folder, const QString &serverPath, QObject *parent)
++        : QObject(parent)
++        , _folder(folder)
++        , _account(folder->accountState()->account())
++        , _serverPath(QDir::cleanPath(serverPath))
++    {
++        const auto year = QString::number(QDate::currentDate().year());
++        _target = QDir::cleanPath(QStringLiteral("/Archiv/%1%2").arg(year, _serverPath));
++        // folders to create: /Archiv, /Archiv/<year>, then every parent of the item
++        auto parts = _target.split(QLatin1Char('/'), Qt::SkipEmptyParts);
++        parts.removeLast();
++        QString current;
++        for (const auto &part : std::as_const(parts)) {
++            current += QLatin1Char('/') + part;
++            _foldersToCreate.append(current);
++        }
++    }
++
++    [[nodiscard]] QString target() const { return _target; }
++
++    void run() { createNextFolder(); }
++
++private:
++    void createNextFolder()
++    {
++        if (_foldersToCreate.isEmpty()) {
++            move();
++            return;
++        }
++        const auto path = _foldersToCreate.takeFirst();
++        auto job = new MkColJob(_account, path, this);
++        // an existing folder answers 405, which is fine
++        connect(job, &MkColJob::finishedWithError, this, [this](QNetworkReply *) { createNextFolder(); });
++        connect(job, &MkColJob::finishedWithoutError, this, [this] { createNextFolder(); });
++        job->start();
++    }
++
++    void move()
++    {
++        const auto destination = QDir::cleanPath(_account->davUrl().path() + _target);
++        // never overwrite an existing archive with the same name
++        QMap<QByteArray, QByteArray> headers;
++        headers.insert(QByteArrayLiteral("Overwrite"), QByteArrayLiteral("F"));
++        auto job = new MoveJob(_account, Utility::concatUrlPath(_account->davUrl(), _serverPath), destination, headers, this);
++        connect(job, &MoveJob::finishedSignal, this, [this, job] {
++            const auto status = job->reply() ? job->reply()->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() : 0;
++            if (status == 201 || status == 204) {
++                if (_folder) {
++                    _folder->journalDb()->schedulePathForRemoteDiscovery(QStringLiteral("/"));
++                    _folder->scheduleThisFolderSoon();
++                }
++                Systray::instance()->showMessage(QStringLiteral("Archivováno"),
++                    QStringLiteral("Přesunuto na NASce do %1. Z tohoto PC zmizí při další synchronizaci.").arg(_target));
++            } else {
++                const auto error = job->reply() ? job->reply()->errorString() : QString();
++                QMessageBox::warning(nullptr, QStringLiteral("Archivace se nepovedla"),
++                    QStringLiteral("%1 se nepodařilo přesunout do archivu (HTTP %2).\n%3\n\nNic se nesmazalo.").arg(_serverPath, QString::number(status), error));
++            }
++            deleteLater();
++        });
++        job->start();
++    }
++
++    QPointer<Folder> _folder;
++    AccountPtr _account;
++    QString _serverPath;
++    QString _target;
++    QStringList _foldersToCreate;
++};
++
++#endif
++
+ // Builds the internal link from the journal file ID and calls the target.
+ void SocketApi::internalLinkUrlHelper(const QString &localFile, void (*targetFun)(const QString &url)) const
+ {
+@@ -1079,6 +1281,47 @@ void SocketApi::command_OPEN_PRIVATE_LINK(const QString &localFile, SocketListen
+     internalLinkUrlHelper(localFile, &SocketApi::openPrivateLink);
+ }
+ 
++void SocketApi::command_SHARE_FOR_CLIENT(const QString &localFile, SocketListener *)
++{
++#ifndef OWNCLOUD_TEST
++    const auto fileData = FileData::get(localFile);
++    if (!fileData.folder || !fileData.journalRecord().isValid()) {
++        return;
++    }
++    auto job = new ClientLinkShare(fileData.folder->accountState()->account(), fileData.serverRelativePath,
++        QFileInfo(fileData.localPath).fileName(), this);
++    job->run();
++#else
++    Q_UNUSED(localFile);
++#endif
++}
++
++void SocketApi::command_ARCHIVE_ITEM(const QString &localFile, SocketListener *)
++{
++#ifndef OWNCLOUD_TEST
++    const auto fileData = FileData::get(localFile);
++    if (!fileData.folder || !fileData.journalRecord().isValid()) {
++        return;
++    }
++    const auto serverPath = QDir::cleanPath(fileData.serverRelativePath);
++    if (serverPath == QLatin1String("/") || serverPath.isEmpty()
++        || serverPath == QLatin1String("/Archiv") || serverPath.startsWith(QLatin1String("/Archiv/"))) {
++        return;
++    }
++    auto job = new ArchiveItemJob(fileData.folder, serverPath, this);
++    const auto answer = QMessageBox::question(nullptr, QStringLiteral("Archivovat?"),
++        QStringLiteral("„%1“ se na NASce přesune do\n%2\n\na smaže se z tohoto PC. Na NASce zůstane celé.")
++            .arg(QFileInfo(fileData.localPath).fileName(), job->target()));
++    if (answer != QMessageBox::Yes) {
++        job->deleteLater();
++        return;
++    }
++    job->run();
++#else
++    Q_UNUSED(localFile);
++#endif
++}
++
+ void SocketApi::command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, SocketListener *)
+ {
+     const QStringList files = split(filesArg);
+@@ -1124,7 +1367,7 @@ void SocketApi::command_MAKE_ONLINE_ONLY(const QString &filesArg, SocketListener
+ 
+ void SocketApi::copyUrlToClipboard(const QString &link)
+ {
+-    setClipboardText(link);
++    setClipboardText(toPublicUrl(link));
+ }
+ 
+ void SocketApi::command_RESOLVE_CONFLICT(const QString &localFile, SocketListener *)
+@@ -1323,6 +1566,15 @@ void SocketApi::sendSharingContextMenuOptions(const FileData &fileData, SocketLi
+         listener->sendMessage(QLatin1String("MENU_ITEM:COPY_PRIVATE_LINK") + flagString + contextMenuCopyInternalLinkText());
+     }
+ 
++    // hejskymedia patch
++    if (itemEncryptionFlag == SharingContextItemEncryptedFlag::NotEncryptedItem && isOnTheServer) {
++        listener->sendMessage(QLatin1String("MENU_ITEM:SHARE_FOR_CLIENT::") + QStringLiteral("Sdílet klientovi (heslo, 14 dní)"));
++        const auto serverPath = QDir::cleanPath(fileData.serverRelativePath);
++        if (serverPath != QLatin1String("/Archiv") && !serverPath.startsWith(QLatin1String("/Archiv/"))) {
++            listener->sendMessage(QLatin1String("MENU_ITEM:ARCHIVE_ITEM::") + QStringLiteral("Archivovat zakázku"));
++        }
++    }
++
+     // Disabled: only providing email option for private links would look odd,
+     // and the copy option is more general.
+     //listener->sendMessage(QLatin1String("MENU_ITEM:EMAIL_PRIVATE_LINK") + flagString + tr("Send private link by email …"));
+diff --git a/src/gui/socketapi/socketapi.h b/src/gui/socketapi/socketapi.h
+index 5aa7bca..8fb27d7 100644
+--- a/src/gui/socketapi/socketapi.h
++++ b/src/gui/socketapi/socketapi.h
+@@ -143,6 +143,8 @@ private:
+     Q_INVOKABLE void command_COPY_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
+     Q_INVOKABLE void command_EMAIL_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
+     Q_INVOKABLE void command_OPEN_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
++    Q_INVOKABLE void command_SHARE_FOR_CLIENT(const QString &localFile, OCC::SocketListener *listener);
++    Q_INVOKABLE void command_ARCHIVE_ITEM(const QString &localFile, OCC::SocketListener *listener);
+     Q_INVOKABLE void command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, OCC::SocketListener *listener);
+     Q_INVOKABLE void command_MAKE_ONLINE_ONLY(const QString &filesArg, OCC::SocketListener *listener);
+     Q_INVOKABLE void command_RESOLVE_CONFLICT(const QString &localFile, OCC::SocketListener *listener);
 diff --git a/src/libsync/owncloudpropagator.cpp b/src/libsync/owncloudpropagator.cpp
 index 7e4e998..54d0b73 100644
 --- a/src/libsync/owncloudpropagator.cpp
