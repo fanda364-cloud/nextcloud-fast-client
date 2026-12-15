@@ -320,6 +320,11 @@ void HejskyTools::parseNasStatus(const QByteArray &json)
 
     const QString prefix = level == 0 ? QStringLiteral("NAS OK") : level == 1 ? QStringLiteral("NAS ⚠") : QStringLiteral("NAS ✖");
     _nasSummary = prefix + QStringLiteral(": ") + parts.join(QStringLiteral(", "));
+    if (!problems.isEmpty()) {
+        // show why it is not OK (first problems first, the tray tooltip is short)
+        _nasSummary = prefix + QStringLiteral(": ") + problems.join(QStringLiteral("; ")) + QLatin1Char('\n') + parts.join(QStringLiteral(", "));
+    }
+    qCInfo(lcHejsky) << "NAS status" << level << problems;
     _nasLevel = level;
 
     if (level > _lastNotifiedLevel && !problems.isEmpty()) {

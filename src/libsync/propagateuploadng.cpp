@@ -341,10 +341,35 @@ void PropagateUploadFileNG::finishUpload()
     return;
 }
 
+int PropagateUploadFileNG::runningPutJobs() const
+{
+    int count = 0;
+    for (const auto job : std::as_const(_jobs)) {
+        if (qobject_cast<PUTFileJob *>(job)) {
+            ++count;
+        }
+    }
+    return count;
+}
+
+int PropagateUploadFileNG::maxParallelChunks() const
+{
+    // hejskymedia patch: one chunk at a time is limited by the server's per-request speed
+    // (~55 MB/s on the HDD NAS). Several chunks at once fill the 2.5 Gbit line.
+    return propagator()->_uploadLimit == 0 ? 4 : 1;
+}
+
 void PropagateUploadFileNG::startNextChunk()
 {
     if (propagator()->_abortRequested) {
         return;
+    }
+
+    if (runningPutJobs() == 0) {
+        // nothing in flight: everything dispatched so far is confirmed
+        _doneBytes = _sent;
+        _inFlightSent.clear();
+        _chunkSizeOfJob.clear();
     }
 
     const auto fileSize = _fileToUpload._size;
@@ -353,6 +378,9 @@ void PropagateUploadFileNG::startNextChunk()
     _currentChunkSize = qMin(propagator()->_chunkSize, fileSize - _sent);
 
     if (_currentChunkSize == 0) {
+        if (runningPutJobs() > 0) {
+            return; // the last running chunk will call us again
+        }
         finishUpload();
         return;
     }
@@ -424,9 +452,15 @@ void PropagateUploadFileNG::startNextChunk()
             throttledDevice, &UploadDevice::slotJobUploadProgress);
     }
     connect(job, &QObject::destroyed, this, &PropagateUploadFileCommon::slotJobDestroyed);
+    _chunkSizeOfJob.insert(job, _currentChunkSize);
     job->start();
     propagator()->_activeJobList.append(this);
     _currentChunk++;
+
+    // hejskymedia patch: keep several chunks in flight
+    if (_sent < fileSize && runningPutJobs() < maxParallelChunks()) {
+        startNextChunk();
+    }
 }
 
 void PropagateUploadFileNG::slotPutFinished()
@@ -457,6 +491,9 @@ void PropagateUploadFileNG::slotPutFinished()
 
     ENFORCE(_sent <= _fileToUpload._size, "can't send more than size");
 
+    _doneBytes += _chunkSizeOfJob.take(job);
+    _inFlightSent.remove(job);
+
     // Adjust the chunk size for the time taken.
     //
     // Dynamic chunk sizing is enabled if the server configured a
@@ -483,12 +520,14 @@ void PropagateUploadFileNG::slotPutFinished()
                                   << propagator()->_chunkSize << "bytes";
     }
 
-    _finished = _sent == _item->_size;
+    // hejskymedia patch: with parallel chunks the file is only done when nothing is in flight
+    _finished = _sent == _item->_size && runningPutJobs() == 0;
+    const bool allDispatched = _sent == _item->_size;
 
     // Check if the file still exists
     const QString fullFilePath(propagator()->fullLocalPath(_item->_file));
     if (!FileSystem::fileExists(fullFilePath)) {
-        if (!_finished) {
+        if (!allDispatched) {
             abortWithError(SyncFileItem::SoftError, tr("The local file was removed during sync."));
             return;
         } else {
@@ -503,7 +542,7 @@ void PropagateUploadFileNG::slotPutFinished()
     }
     if (!FileSystem::verifyFileUnchanged(fullFilePath, _item->_size, _item->_modtime)) {
         propagator()->_anotherSyncNeeded = true;
-        if (!_finished) {
+        if (!allDispatched) {
             abortWithError(SyncFileItem::SoftError, tr("Local file changed during sync."));
             return;
         }
@@ -599,7 +638,13 @@ void PropagateUploadFileNG::slotUploadProgress(qint64 sent, qint64 total)
     if (sent == 0 && total == 0) {
         return;
     }
-    propagator()->reportProgress(*_item, _sent + sent - total);
+    Q_UNUSED(total);
+    _inFlightSent.insert(sender(), sent);
+    qint64 inFlight = 0;
+    for (const auto value : std::as_const(_inFlightSent)) {
+        inFlight += value;
+    }
+    propagator()->reportProgress(*_item, qMin<qint64>(_doneBytes + inFlight, _item->_size));
 }
 
 void PropagateUploadFileNG::abort(PropagatorJob::AbortType abortType)

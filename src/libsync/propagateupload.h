@@ -9,6 +9,7 @@
 #include "networkjobs.h"
 
 #include <QBuffer>
+#include <QHash>
 #include <QFile>
 #include <QElapsedTimer>
 
@@ -415,5 +416,12 @@ private:
     int _currentChunk = 1; /// Id of the next chunk that will be sent
     qint64 _currentChunkSize = 0; /// current chunk size
     bool _removeJobError = false; /// If not null, there was an error removing the job
+
+    // hejskymedia patch: several chunks of one file in flight at once
+    [[nodiscard]] int runningPutJobs() const;
+    [[nodiscard]] int maxParallelChunks() const;
+    QHash<QObject *, qint64> _chunkSizeOfJob;
+    QHash<QObject *, qint64> _inFlightSent;
+    qint64 _doneBytes = 0;
 };
 }
