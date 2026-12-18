@@ -275,7 +275,7 @@ void HejskyTools::parseNasStatus(const QByteArray &json)
         if (cap >= 90) {
             level = qMax(level, 2);
             problems << QStringLiteral("Pool %1 je plný na %2 %").arg(name).arg(cap);
-        } else if (cap >= 80) {
+        } else if (cap >= 85) {
             level = qMax(level, 1);
             problems << QStringLiteral("Pool %1 je plný na %2 %").arg(name).arg(cap);
         }
@@ -305,6 +305,11 @@ void HejskyTools::parseNasStatus(const QByteArray &json)
     for (const auto &value : root.value(QStringLiteral("alerts")).toArray()) {
         const auto alert = value.toObject();
         const auto alertLevel = alert.value(QStringLiteral("level")).toString();
+        const auto alertText = alert.value(QStringLiteral("text")).toString();
+        // the web UI certificate says nothing about the health of the NAS
+        if (alertText.contains(QLatin1String("ertificate"), Qt::CaseInsensitive)) {
+            continue;
+        }
         if (alertLevel == QLatin1String("CRITICAL") || alertLevel == QLatin1String("ERROR")) {
             level = 2;
             problems << alert.value(QStringLiteral("text")).toString().left(80);
@@ -321,8 +326,8 @@ void HejskyTools::parseNasStatus(const QByteArray &json)
     const QString prefix = level == 0 ? QStringLiteral("NAS OK") : level == 1 ? QStringLiteral("NAS ⚠") : QStringLiteral("NAS ✖");
     _nasSummary = prefix + QStringLiteral(": ") + parts.join(QStringLiteral(", "));
     if (!problems.isEmpty()) {
-        // show why it is not OK (first problems first, the tray tooltip is short)
-        _nasSummary = prefix + QStringLiteral(": ") + problems.join(QStringLiteral("; ")) + QLatin1Char('\n') + parts.join(QStringLiteral(", "));
+        // numbers first, then why it is not OK (the tray tooltip is short)
+        _nasSummary += QLatin1Char('\n') + problems.join(QStringLiteral("; ")).left(70);
     }
     qCInfo(lcHejsky) << "NAS status" << level << problems;
     _nasLevel = level;
