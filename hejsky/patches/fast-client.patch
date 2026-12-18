@@ -826,7 +826,7 @@ index c011588..929da69 100644
  
  } // namespace OCC
 diff --git a/src/gui/socketapi/socketapi.cpp b/src/gui/socketapi/socketapi.cpp
-index 2b6688a..92eb7e9 100644
+index 2b6688a..4463738 100644
 --- a/src/gui/socketapi/socketapi.cpp
 +++ b/src/gui/socketapi/socketapi.cpp
 @@ -34,7 +34,12 @@
@@ -891,7 +891,7 @@ index 2b6688a..92eb7e9 100644
  void setClipboardText(const QString &text)
  {
  #ifdef HAVE_KGUIADDONS
-@@ -1044,6 +1084,169 @@ public:
+@@ -1044,6 +1084,183 @@ public:
  
  #endif
  
@@ -903,11 +903,15 @@ index 2b6688a..92eb7e9 100644
 +{
 +    Q_OBJECT
 +public:
-+    ClientLinkShare(const AccountPtr &account, const QString &serverPath, const QString &displayName, QObject *parent)
++    // withPassword = false and validDays = 0: open link without password that never expires
++    ClientLinkShare(const AccountPtr &account, const QString &serverPath, const QString &displayName, QObject *parent,
++        bool withPassword = true, int validDays = 14)
 +        : QObject(parent)
 +        , _shareManager(account)
 +        , _serverPath(serverPath)
 +        , _displayName(displayName)
++        , _withPassword(withPassword)
++        , _validDays(validDays)
 +    {
 +        connect(&_shareManager, &ShareManager::linkShareCreated, this, &ClientLinkShare::created);
 +        connect(&_shareManager, &ShareManager::serverError, this, &ClientLinkShare::failed);
@@ -918,7 +922,7 @@ index 2b6688a..92eb7e9 100644
 +
 +    void run()
 +    {
-+        _password = generatePassword();
++        _password = _withPassword ? generatePassword() : QString();
 +        _shareManager.createLinkShare(_serverPath, QStringLiteral("Klient %1").arg(QDate::currentDate().toString(QStringLiteral("d. M. yyyy"))), _password);
 +    }
 +
@@ -927,12 +931,16 @@ index 2b6688a..92eb7e9 100644
 +    {
 +        _share = share;
 +        _link = toPublicUrl(share->getLink().toString());
++        if (_validDays <= 0) {
++            finish();
++            return;
++        }
 +        connect(share.data(), &LinkShare::expireDateSet, this, &ClientLinkShare::finish);
 +        connect(share.data(), &Share::serverError, this, [this](int, const QString &) {
 +            _expiryFailed = true;
 +            finish();
 +        });
-+        share->setExpireDate(QDate::currentDate().addDays(14));
++        share->setExpireDate(QDate::currentDate().addDays(_validDays));
 +    }
 +
 +    void finish()
@@ -941,13 +949,17 @@ index 2b6688a..92eb7e9 100644
 +            return;
 +        }
 +        _done = true;
-+        auto text = QStringLiteral("%1\nHeslo: %2").arg(_link, _password);
-+        if (!_expiryFailed) {
-+            text += QStringLiteral("\nPlatnost do: %1").arg(QDate::currentDate().addDays(14).toString(QStringLiteral("d. M. yyyy")));
++        QString text = _link;
++        if (_withPassword) {
++            text += QStringLiteral("\nHeslo: %1").arg(_password);
++        }
++        if (_validDays > 0 && !_expiryFailed) {
++            text += QStringLiteral("\nPlatnost do: %1").arg(QDate::currentDate().addDays(_validDays).toString(QStringLiteral("d. M. yyyy")));
 +        }
 +        setClipboardText(text);
 +        Systray::instance()->showMessage(QStringLiteral("Odkaz pro klienta je ve schránce"),
-+            QStringLiteral("%1 – odkaz s heslem, platí 14 dní.").arg(_displayName));
++            _withPassword ? QStringLiteral("%1 – odkaz s heslem, platí %2 dní.").arg(_displayName).arg(_validDays)
++                          : QStringLiteral("%1 – odkaz bez hesla, bez omezení platnosti.").arg(_displayName));
 +        deleteLater();
 +    }
 +
@@ -978,6 +990,8 @@ index 2b6688a..92eb7e9 100644
 +    QString _link;
 +    bool _expiryFailed = false;
 +    bool _done = false;
++    bool _withPassword = true;
++    int _validDays = 14;
 +};
 +
 +// hejskymedia patch: "Archive" - moves a finished job on the server into
@@ -1061,7 +1075,7 @@ index 2b6688a..92eb7e9 100644
  // Builds the internal link from the journal file ID and calls the target.
  void SocketApi::internalLinkUrlHelper(const QString &localFile, void (*targetFun)(const QString &url)) const
  {
-@@ -1079,6 +1282,65 @@ void SocketApi::command_OPEN_PRIVATE_LINK(const QString &localFile, SocketListen
+@@ -1079,6 +1296,80 @@ void SocketApi::command_OPEN_PRIVATE_LINK(const QString &localFile, SocketListen
      internalLinkUrlHelper(localFile, &SocketApi::openPrivateLink);
  }
  
@@ -1098,6 +1112,21 @@ index 2b6688a..92eb7e9 100644
 +#endif
 +}
 +
++void SocketApi::command_SHARE_FOR_CLIENT_OPEN(const QString &localFile, SocketListener *)
++{
++#ifndef OWNCLOUD_TEST
++    const auto fileData = FileData::get(localFile);
++    if (!fileData.folder || !fileData.journalRecord().isValid()) {
++        return;
++    }
++    auto job = new ClientLinkShare(fileData.folder->accountState()->account(), fileData.serverRelativePath,
++        QFileInfo(fileData.localPath).fileName(), this, false, 0);
++    job->run();
++#else
++    Q_UNUSED(localFile);
++#endif
++}
++
 +void SocketApi::command_ARCHIVE_ITEM(const QString &localFile, SocketListener *)
 +{
 +#ifndef OWNCLOUD_TEST
@@ -1127,7 +1156,7 @@ index 2b6688a..92eb7e9 100644
  void SocketApi::command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, SocketListener *)
  {
      const QStringList files = split(filesArg);
-@@ -1124,7 +1386,7 @@ void SocketApi::command_MAKE_ONLINE_ONLY(const QString &filesArg, SocketListener
+@@ -1124,7 +1415,7 @@ void SocketApi::command_MAKE_ONLINE_ONLY(const QString &filesArg, SocketListener
  
  void SocketApi::copyUrlToClipboard(const QString &link)
  {
@@ -1136,7 +1165,7 @@ index 2b6688a..92eb7e9 100644
  }
  
  void SocketApi::command_RESOLVE_CONFLICT(const QString &localFile, SocketListener *)
-@@ -1323,6 +1585,19 @@ void SocketApi::sendSharingContextMenuOptions(const FileData &fileData, SocketLi
+@@ -1323,6 +1614,20 @@ void SocketApi::sendSharingContextMenuOptions(const FileData &fileData, SocketLi
          listener->sendMessage(QLatin1String("MENU_ITEM:COPY_PRIVATE_LINK") + flagString + contextMenuCopyInternalLinkText());
      }
  
@@ -1147,6 +1176,7 @@ index 2b6688a..92eb7e9 100644
 +        }
 +        listener->sendMessage(QLatin1String("MENU_ITEM:SEARCH_NAS::") + QStringLiteral("Hledat na NASce… (Ctrl+Alt+N)"));
 +        listener->sendMessage(QLatin1String("MENU_ITEM:SHARE_FOR_CLIENT::") + QStringLiteral("Sdílet klientovi (heslo, 14 dní)"));
++        listener->sendMessage(QLatin1String("MENU_ITEM:SHARE_FOR_CLIENT_OPEN::") + QStringLiteral("Sdílet klientovi (bez hesla, natrvalo)"));
 +        const auto serverPath = QDir::cleanPath(fileData.serverRelativePath);
 +        if (serverPath != QLatin1String("/Archiv") && !serverPath.startsWith(QLatin1String("/Archiv/"))) {
 +            listener->sendMessage(QLatin1String("MENU_ITEM:ARCHIVE_ITEM::") + QStringLiteral("Archivovat zakázku"));
@@ -1157,15 +1187,16 @@ index 2b6688a..92eb7e9 100644
      // and the copy option is more general.
      //listener->sendMessage(QLatin1String("MENU_ITEM:EMAIL_PRIVATE_LINK") + flagString + tr("Send private link by email …"));
 diff --git a/src/gui/socketapi/socketapi.h b/src/gui/socketapi/socketapi.h
-index 5aa7bca..c1a86e9 100644
+index 5aa7bca..f04ebed 100644
 --- a/src/gui/socketapi/socketapi.h
 +++ b/src/gui/socketapi/socketapi.h
-@@ -143,6 +143,10 @@ private:
+@@ -143,6 +143,11 @@ private:
      Q_INVOKABLE void command_COPY_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
      Q_INVOKABLE void command_EMAIL_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
      Q_INVOKABLE void command_OPEN_PRIVATE_LINK(const QString &localFile, OCC::SocketListener *listener);
 +    Q_INVOKABLE void command_SHOW_REVIEW(const QString &localFile, OCC::SocketListener *listener);
 +    Q_INVOKABLE void command_SEARCH_NAS(const QString &argument, OCC::SocketListener *listener);
++    Q_INVOKABLE void command_SHARE_FOR_CLIENT_OPEN(const QString &localFile, OCC::SocketListener *listener);
 +    Q_INVOKABLE void command_SHARE_FOR_CLIENT(const QString &localFile, OCC::SocketListener *listener);
 +    Q_INVOKABLE void command_ARCHIVE_ITEM(const QString &localFile, OCC::SocketListener *listener);
      Q_INVOKABLE void command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, OCC::SocketListener *listener);

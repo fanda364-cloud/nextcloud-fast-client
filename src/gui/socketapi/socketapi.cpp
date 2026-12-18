@@ -1092,11 +1092,15 @@ class ClientLinkShare : public QObject
 {
     Q_OBJECT
 public:
-    ClientLinkShare(const AccountPtr &account, const QString &serverPath, const QString &displayName, QObject *parent)
+    // withPassword = false and validDays = 0: open link without password that never expires
+    ClientLinkShare(const AccountPtr &account, const QString &serverPath, const QString &displayName, QObject *parent,
+        bool withPassword = true, int validDays = 14)
         : QObject(parent)
         , _shareManager(account)
         , _serverPath(serverPath)
         , _displayName(displayName)
+        , _withPassword(withPassword)
+        , _validDays(validDays)
     {
         connect(&_shareManager, &ShareManager::linkShareCreated, this, &ClientLinkShare::created);
         connect(&_shareManager, &ShareManager::serverError, this, &ClientLinkShare::failed);
@@ -1107,7 +1111,7 @@ public:
 
     void run()
     {
-        _password = generatePassword();
+        _password = _withPassword ? generatePassword() : QString();
         _shareManager.createLinkShare(_serverPath, QStringLiteral("Klient %1").arg(QDate::currentDate().toString(QStringLiteral("d. M. yyyy"))), _password);
     }
 
@@ -1116,12 +1120,16 @@ private Q_SLOTS:
     {
         _share = share;
         _link = toPublicUrl(share->getLink().toString());
+        if (_validDays <= 0) {
+            finish();
+            return;
+        }
         connect(share.data(), &LinkShare::expireDateSet, this, &ClientLinkShare::finish);
         connect(share.data(), &Share::serverError, this, [this](int, const QString &) {
             _expiryFailed = true;
             finish();
         });
-        share->setExpireDate(QDate::currentDate().addDays(14));
+        share->setExpireDate(QDate::currentDate().addDays(_validDays));
     }
 
     void finish()
@@ -1130,13 +1138,17 @@ private Q_SLOTS:
             return;
         }
         _done = true;
-        auto text = QStringLiteral("%1\nHeslo: %2").arg(_link, _password);
-        if (!_expiryFailed) {
-            text += QStringLiteral("\nPlatnost do: %1").arg(QDate::currentDate().addDays(14).toString(QStringLiteral("d. M. yyyy")));
+        QString text = _link;
+        if (_withPassword) {
+            text += QStringLiteral("\nHeslo: %1").arg(_password);
+        }
+        if (_validDays > 0 && !_expiryFailed) {
+            text += QStringLiteral("\nPlatnost do: %1").arg(QDate::currentDate().addDays(_validDays).toString(QStringLiteral("d. M. yyyy")));
         }
         setClipboardText(text);
         Systray::instance()->showMessage(QStringLiteral("Odkaz pro klienta je ve schránce"),
-            QStringLiteral("%1 – odkaz s heslem, platí 14 dní.").arg(_displayName));
+            _withPassword ? QStringLiteral("%1 – odkaz s heslem, platí %2 dní.").arg(_displayName).arg(_validDays)
+                          : QStringLiteral("%1 – odkaz bez hesla, bez omezení platnosti.").arg(_displayName));
         deleteLater();
     }
 
@@ -1167,6 +1179,8 @@ private:
     QString _link;
     bool _expiryFailed = false;
     bool _done = false;
+    bool _withPassword = true;
+    int _validDays = 14;
 };
 
 // hejskymedia patch: "Archive" - moves a finished job on the server into
@@ -1309,6 +1323,21 @@ void SocketApi::command_SHARE_FOR_CLIENT(const QString &localFile, SocketListene
     }
     auto job = new ClientLinkShare(fileData.folder->accountState()->account(), fileData.serverRelativePath,
         QFileInfo(fileData.localPath).fileName(), this);
+    job->run();
+#else
+    Q_UNUSED(localFile);
+#endif
+}
+
+void SocketApi::command_SHARE_FOR_CLIENT_OPEN(const QString &localFile, SocketListener *)
+{
+#ifndef OWNCLOUD_TEST
+    const auto fileData = FileData::get(localFile);
+    if (!fileData.folder || !fileData.journalRecord().isValid()) {
+        return;
+    }
+    auto job = new ClientLinkShare(fileData.folder->accountState()->account(), fileData.serverRelativePath,
+        QFileInfo(fileData.localPath).fileName(), this, false, 0);
     job->run();
 #else
     Q_UNUSED(localFile);
@@ -1592,6 +1621,7 @@ void SocketApi::sendSharingContextMenuOptions(const FileData &fileData, SocketLi
         }
         listener->sendMessage(QLatin1String("MENU_ITEM:SEARCH_NAS::") + QStringLiteral("Hledat na NASce… (Ctrl+Alt+N)"));
         listener->sendMessage(QLatin1String("MENU_ITEM:SHARE_FOR_CLIENT::") + QStringLiteral("Sdílet klientovi (heslo, 14 dní)"));
+        listener->sendMessage(QLatin1String("MENU_ITEM:SHARE_FOR_CLIENT_OPEN::") + QStringLiteral("Sdílet klientovi (bez hesla, natrvalo)"));
         const auto serverPath = QDir::cleanPath(fileData.serverRelativePath);
         if (serverPath != QLatin1String("/Archiv") && !serverPath.startsWith(QLatin1String("/Archiv/"))) {
             listener->sendMessage(QLatin1String("MENU_ITEM:ARCHIVE_ITEM::") + QStringLiteral("Archivovat zakázku"));
