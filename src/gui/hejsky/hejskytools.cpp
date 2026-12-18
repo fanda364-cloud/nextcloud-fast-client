@@ -306,8 +306,9 @@ void HejskyTools::parseNasStatus(const QByteArray &json)
         const auto alert = value.toObject();
         const auto alertLevel = alert.value(QStringLiteral("level")).toString();
         const auto alertText = alert.value(QStringLiteral("text")).toString();
-        // the web UI certificate says nothing about the health of the NAS
-        if (alertText.contains(QLatin1String("ertificate"), Qt::CaseInsensitive)) {
+        // the web UI certificate and the app catalog say nothing about the health of the NAS
+        if (alertText.contains(QLatin1String("ertificate"), Qt::CaseInsensitive)
+            || alertText.contains(QLatin1String("catalog"), Qt::CaseInsensitive)) {
             continue;
         }
         if (alertLevel == QLatin1String("CRITICAL") || alertLevel == QLatin1String("ERROR")) {

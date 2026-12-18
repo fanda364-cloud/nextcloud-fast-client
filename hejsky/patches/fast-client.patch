@@ -13,10 +13,10 @@ index fda128b..2aaa8d8 100644
      passwordinputdialog.h
 diff --git a/src/gui/hejsky/hejskytools.cpp b/src/gui/hejsky/hejskytools.cpp
 new file mode 100644
-index 0000000..9711273
+index 0000000..41f6b4b
 --- /dev/null
 +++ b/src/gui/hejsky/hejskytools.cpp
-@@ -0,0 +1,595 @@
+@@ -0,0 +1,596 @@
 +#include "hejskytools.h"
 +
 +#include "account.h"
@@ -325,8 +325,9 @@ index 0000000..9711273
 +        const auto alert = value.toObject();
 +        const auto alertLevel = alert.value(QStringLiteral("level")).toString();
 +        const auto alertText = alert.value(QStringLiteral("text")).toString();
-+        // the web UI certificate says nothing about the health of the NAS
-+        if (alertText.contains(QLatin1String("ertificate"), Qt::CaseInsensitive)) {
++        // the web UI certificate and the app catalog say nothing about the health of the NAS
++        if (alertText.contains(QLatin1String("ertificate"), Qt::CaseInsensitive)
++            || alertText.contains(QLatin1String("catalog"), Qt::CaseInsensitive)) {
 +            continue;
 +        }
 +        if (alertLevel == QLatin1String("CRITICAL") || alertLevel == QLatin1String("ERROR")) {
